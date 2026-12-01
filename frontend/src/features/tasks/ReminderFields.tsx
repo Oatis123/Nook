@@ -11,8 +11,7 @@ import {
   normalizeOffsets,
 } from '@/features/tasks/reminderOffsets'
 
-const inputClass =
-  'h-7 border border-border bg-surface-raised px-2 text-xs outline-none focus-visible:border-accent'
+const inputClass = 'h-7 rounded-sm border px-2 font-mono text-xs outline-none'
 
 const UNIT_MINUTES = { min: 1, h: 60, d: 24 * 60 } as const
 type Unit = keyof typeof UNIT_MINUTES
@@ -86,10 +85,10 @@ export function ReminderFields({
                   aria-pressed={on}
                   onClick={() => toggle(offset)}
                   className={clsx(
-                    'h-7 rounded-full border px-2.5 text-xs transition-colors duration-150',
+                    'h-7 rounded-sm border px-2.5 font-mono text-xs transition-colors duration-150',
                     on
-                      ? 'border-transparent bg-(--accent-wash) text-accent'
-                      : 'border-border text-text-muted hover:text-text',
+                      ? 'border-glacier bg-(--glacier-wash) font-medium text-glacier'
+                      : 'border-line text-muted hover:border-(--line-strong) hover:text-text',
                   )}
                 >
                   {formatOffset(offset, timed)}
@@ -130,7 +129,7 @@ export function ReminderFields({
               type="button"
               onClick={addCustom}
               disabled={amount === ''}
-              className="h-7 border border-border px-2 text-text-muted hover:text-text disabled:opacity-50"
+              className="btn btn-sm h-7 px-2.5 disabled:opacity-50"
             >
               Add
             </button>

@@ -115,7 +115,7 @@ export function TaskCreateDialog({
           placeholder="Task title"
           aria-label="Task title"
           maxLength={500}
-          className="h-9 border border-border bg-surface-raised px-3 text-sm text-text outline-none placeholder:text-text-muted focus-visible:border-accent"
+          className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none placeholder:text-muted"
         />
 
         <textarea
@@ -124,7 +124,7 @@ export function TaskCreateDialog({
           placeholder="Description (markdown, optional)"
           aria-label="Description"
           rows={3}
-          className="w-full resize-none border border-border bg-surface px-3 py-2 text-sm text-text outline-none placeholder:text-text-muted focus-visible:border-accent"
+          className="w-full resize-none rounded-sm border px-3 py-2 text-sm outline-none placeholder:text-muted"
         />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export function TaskCreateDialog({
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="ui-segmented inline-flex w-fit gap-0.5">
+          <div className="toggle w-fit" role="group" aria-label="Repeat mode">
             {(
               [
                 { value: 'once', label: 'One-time' },
@@ -164,8 +164,7 @@ export function TaskCreateDialog({
                 disabled={option.value === 'recurring' && !canRepeat}
                 onClick={() => setMode(option.value)}
                 aria-pressed={mode === option.value}
-                data-active={mode === option.value}
-                className="ui-segment h-8 px-3 text-sm text-text-muted hover:text-text disabled:pointer-events-none disabled:opacity-50"
+                className="disabled:pointer-events-none disabled:opacity-50"
               >
                 {option.label}
               </button>
@@ -173,11 +172,11 @@ export function TaskCreateDialog({
           </div>
 
           {!canRepeat && (
-            <p className="text-xs text-text-muted">Set a due date and time to make this repeat.</p>
+            <p className="text-xs text-muted">Set a due date and time to make this repeat.</p>
           )}
 
           {mode === 'recurring' && canRepeat && (
-            <div className="rounded-md bg-surface p-3">
+            <div className="rounded-md border border-line bg-bg p-3.5">
               <RecurrenceFields value={recurrence} onChange={setRecurrence} />
             </div>
           )}

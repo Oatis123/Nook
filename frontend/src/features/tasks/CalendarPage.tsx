@@ -15,8 +15,9 @@ import {
 } from 'date-fns'
 import { ChevronLeft, ChevronRight, Plus, Repeat } from '@/design/icons'
 import { Button } from '@/design/components/Button'
+import { IconButton } from '@/design/components/IconButton'
 import { useCalendar, useTaskLists, useUpdateTask } from '@/features/tasks/hooks'
-import { listColorVar, listTintVar } from '@/features/tasks/listStyle'
+import { listCategoryClass, listColorVar } from '@/features/tasks/listStyle'
 import { TaskDetailDialog } from '@/features/tasks/TaskDetailDialog'
 import { TaskCreateDialog } from '@/features/tasks/TaskCreateDialog'
 import { useToday } from '@/features/tasks/useToday'
@@ -68,7 +69,8 @@ function EntryChip({
   onOpen: () => void
 }) {
   const high = entry.priority === 'high'
-  const ink = listColor ? listColorVar(listColor) : 'var(--text-muted)'
+  const ink = listColor ? listColorVar(listColor) : 'var(--muted)'
+  const catClass = listColor ? listCategoryClass(listColor) : undefined
   return (
     <button
       type="button"
@@ -82,22 +84,26 @@ function EntryChip({
         onOpen()
       }}
       className={clsx(
-        'flex w-full items-center gap-1.5 truncate rounded-sm px-1.5 py-0.5 text-left text-xs text-text hover:brightness-110',
-        entry.virtual && 'border border-dashed border-(--oatis-dim) text-text-muted',
+        'flex w-full items-center gap-1.5 truncate rounded-xs px-2 py-0.5 text-left text-xs text-text transition-colors duration-150 hover:brightness-110',
+        entry.virtual
+          ? 'border border-dashed border-(--dim) text-muted'
+          : clsx('event', catClass),
       )}
-      style={!entry.virtual && listColor ? { backgroundColor: listTintVar(listColor) } : undefined}
     >
       <span
-        className="h-1.5 w-1.5 shrink-0 rounded-full"
-        style={{ backgroundColor: high ? 'var(--danger)' : ink }}
+        className={clsx('cat', !high && catClass)}
+        style={high ? { backgroundColor: 'var(--coral)' } : undefined}
       />
       {entry.virtual && <Repeat size={9} className="shrink-0" />}
       {entry.time && (
-        <span className="shrink-0 tabular-nums" style={{ color: entry.virtual ? undefined : ink }}>
+        <span
+          className="shrink-0 font-mono text-[11px] tabular-nums"
+          style={{ color: entry.virtual ? undefined : ink }}
+        >
           {entry.time.slice(0, 5)}
         </span>
       )}
-      <span className={clsx('truncate', high && 'text-danger')}>{entry.title}</span>
+      <span className={clsx('truncate', high && 'font-medium text-coral')}>{entry.title}</span>
     </button>
   )
 }
@@ -151,35 +157,37 @@ export default function CalendarPage() {
     <div className="flex h-full flex-col px-6 py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h1 className="font-serif text-2xl text-text">
-            {viewMode === 'month'
-              ? format(anchorDate, 'MMMM yyyy')
-              : `Week of ${format(range.start, 'MMM d')}`}
+          <h1 className="h2 text-text">
+            {viewMode === 'month' ? (
+              <>
+                {format(anchorDate, 'MMMM')}{' '}
+                <span className="hl-coral">{format(anchorDate, 'yyyy')}</span>
+              </>
+            ) : (
+              <>
+                Week of <span className="hl-coral">{format(range.start, 'MMM d')}</span>
+              </>
+            )}
           </h1>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setAnchorDate(parseLocalDate(today))}>
             Today
           </Button>
-          <IconNavButton
-            onClick={goPrev}
-            icon={<ChevronLeft size={16} strokeWidth={1.5} />}
-            label="Previous"
-          />
-          <IconNavButton
-            onClick={goNext}
-            icon={<ChevronRight size={16} strokeWidth={1.5} />}
-            label="Next"
-          />
-          <div className="ui-segmented inline-flex gap-0.5 text-sm">
+          <IconButton label="Previous" onClick={goPrev}>
+            <ChevronLeft size={16} strokeWidth={1.5} />
+          </IconButton>
+          <IconButton label="Next" onClick={goNext}>
+            <ChevronRight size={16} strokeWidth={1.5} />
+          </IconButton>
+          <div className="toggle" role="group" aria-label="Calendar view">
             {(['month', 'week'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setViewMode(mode)}
                 aria-pressed={viewMode === mode}
-                data-active={viewMode === mode}
-                className="ui-segment px-2.5 py-1 capitalize text-text-muted hover:text-text"
+                className="capitalize"
               >
                 {mode}
               </button>
@@ -201,11 +209,11 @@ export default function CalendarPage() {
                 onClick={() => handleDayClick(day)}
                 className={clsx(
                   'flex min-h-11 w-full items-center justify-between gap-2 px-2 text-left',
-                  format(day, 'yyyy-MM-dd') === today ? 'text-accent' : 'text-text',
+                  format(day, 'yyyy-MM-dd') === today ? 'text-glacier' : 'text-text',
                 )}
               >
                 <span className="text-sm font-medium">{format(day, 'EEE, MMM d')}</span>
-                <Plus size={15} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+                <Plus size={15} strokeWidth={1.5} className="shrink-0 text-muted" />
               </button>
               {entries.length > 0 && (
                 <div className="flex flex-col gap-0.5 px-2 pb-1">
@@ -224,9 +232,12 @@ export default function CalendarPage() {
         })}
       </div>
 
-      <div className="hidden min-h-0 flex-1 grid-cols-7 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid">
+      <div className="hidden min-h-0 flex-1 grid-cols-7 gap-px overflow-hidden rounded-md border border-border bg-border md:grid">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
-          <div key={label} className="bg-surface px-2 py-1 text-center text-xs text-text-muted">
+          <div
+            key={label}
+            className="bg-surface px-2 py-1.5 text-center font-mono text-[11px] text-muted"
+          >
             {label}
           </div>
         ))}
@@ -245,17 +256,17 @@ export default function CalendarPage() {
               onDrop={(e) => handleDrop(e, day)}
               onClick={() => handleDayClick(day)}
               className={clsx(
-                'flex min-h-24 flex-col gap-0.5 bg-surface-raised p-1.5',
-                dimmed && 'bg-surface text-text-muted',
-                dragOverDate === key && 'ring-2 ring-inset ring-accent',
+                'flex min-h-24 flex-col gap-1 bg-surface p-1.5 transition-colors duration-150',
+                dimmed && 'bg-bg text-muted',
+                dragOverDate === key && 'ring-2 ring-inset ring-glacier',
               )}
             >
               <span
                 className={clsx(
-                  'self-start rounded-full px-1.5 text-xs',
+                  'self-start rounded-xs px-1.5 py-0.5 font-mono text-xs tabular-nums',
                   format(day, 'yyyy-MM-dd') === today
-                    ? 'bg-accent text-accent-text'
-                    : 'text-text-muted',
+                    ? 'bg-glacier font-semibold text-(--on-accent)'
+                    : 'text-muted',
                 )}
               >
                 {format(day, 'd')}
@@ -275,9 +286,9 @@ export default function CalendarPage() {
         })}
       </div>
 
-      <p className="mt-3 text-xs text-text-muted">
+      <p className="mt-3 text-xs text-muted">
         Click a day to add a task there. Drag a task to move it (dashed chips are future occurrences
-        of a repeating task and aren't yet real tasks).
+        of a repeating task and aren&apos;t yet real tasks).
       </p>
 
       <TaskDetailDialog taskId={openTaskId} onOpenChange={(open) => !open && setOpenTaskId(null)} />
@@ -290,26 +301,5 @@ export default function CalendarPage() {
         defaultDate={quickCreateDate ? format(quickCreateDate, 'yyyy-MM-dd') : null}
       />
     </div>
-  )
-}
-
-function IconNavButton({
-  onClick,
-  icon,
-  label,
-}: {
-  onClick: () => void
-  icon: React.ReactNode
-  label: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="flex h-8 w-8 items-center justify-center text-text-muted hover:bg-surface-raised hover:text-text"
-    >
-      {icon}
-    </button>
   )
 }

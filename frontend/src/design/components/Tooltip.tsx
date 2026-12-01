@@ -17,13 +17,13 @@ export function Tooltip({ label, children }: { label: string; children: ReactNod
         <RadixTooltip.Content
           sideOffset={6}
           className={[
-            'ui-tooltip z-50 border border-border bg-surface-raised px-2.5 py-1.5',
+            'ui-tooltip z-50 rounded-sm border border-line-strong bg-surface px-2.5 py-1.5',
             'text-xs text-text',
             'animate-fade-in',
           ].join(' ')}
         >
           {label}
-          <RadixTooltip.Arrow className="ui-tooltip-arrow fill-surface-raised" />
+          <RadixTooltip.Arrow className="ui-tooltip-arrow fill-surface" />
         </RadixTooltip.Content>
       </RadixTooltip.Portal>
     </RadixTooltip.Root>

@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { clsx } from 'clsx'
 import { Download, Plus, Upload } from '@/design/icons'
 import { Button } from '@/design/components/Button'
 import { Dialog } from '@/design/components/Dialog'
@@ -37,10 +38,10 @@ function timezoneOptions(): string[] {
 function AppearanceSection() {
   return (
     <section className="border-b border-border py-8 first:pt-0">
-      <h2 className="mb-4 font-serif text-lg text-text">Appearance</h2>
+      <h2 className="h3 mb-4 text-text">Appearance</h2>
       <div className="flex flex-col gap-5">
         <div>
-          <p className="mb-2 text-sm text-text-muted">Theme</p>
+          <p className="mb-2 text-xs font-medium text-muted">Theme</p>
           <ThemeToggle />
         </div>
       </div>
@@ -56,16 +57,16 @@ function ProfileSection() {
 
   return (
     <section className="border-b border-border py-8">
-      <h2 className="mb-4 font-serif text-lg text-text">Profile</h2>
-      <div className="flex flex-col gap-1.5 max-w-xs">
-        <label htmlFor="timezone" className="text-sm text-text-muted">
+      <h2 className="h3 mb-4 text-text">Profile</h2>
+      <div className="flex max-w-xs flex-col gap-1.5">
+        <label htmlFor="timezone" className="text-xs font-medium text-muted">
           Timezone
         </label>
         <select
           id="timezone"
           value={user.timezone}
           onChange={(e) => updateProfile.mutate({ timezone: e.target.value })}
-          className="h-9 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+          className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
         >
           {timezoneOptions().map((tz) => (
             <option key={tz} value={tz}>
@@ -102,11 +103,12 @@ function TelegramSection() {
 
   return (
     <section className="border-b border-border py-8">
-      <h2 className="mb-4 font-serif text-lg text-text">Telegram</h2>
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-text-muted">
-          {user.telegram_linked ? 'Connected.' : 'Not connected.'}
-        </p>
+      <h2 className="h3 mb-4 text-text">Telegram</h2>
+      <div className="flex items-center justify-between gap-4">
+        <span className={clsx('tag fill', user.telegram_linked ? 'c-bi' : 'text-muted')}>
+          <span className="cat" />
+          {user.telegram_linked ? 'Connected' : 'Not connected'}
+        </span>
         <Dialog
           open={open}
           onOpenChange={handleOpenChange}
@@ -115,7 +117,7 @@ function TelegramSection() {
           description="You'll be asked to reconnect before you can use the app again."
         >
           <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-            <label className="flex flex-col gap-1.5 text-sm text-text-muted">
+            <label className="flex flex-col gap-1.5 text-xs font-medium text-muted">
               Current password
               <input
                 type="password"
@@ -123,11 +125,11 @@ function TelegramSection() {
                 autoFocus
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-10 border border-border bg-surface-raised px-3 text-sm text-text outline-none focus-visible:border-accent"
+                className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
               />
             </label>
             {unlink.isError && (
-              <p role="alert" className="text-sm text-danger">
+              <p role="alert" className="text-sm text-coral">
                 {errorMessage(unlink.error)}
               </p>
             )}
@@ -144,9 +146,9 @@ function TelegramSection() {
       </div>
       <div className="mt-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-text">Ideas note</p>
-          <p className="text-sm text-text-muted">
-            Ideas you send the bot (the "Это идея" button or /idea) are added to it. Show it at the
+          <p className="text-sm font-medium text-text">Ideas note</p>
+          <p className="text-sm text-muted">
+            Ideas you send the bot (the &quot;Это идея&quot; button or <span className="mono">/idea</span>) are added to it. Show it at the
             top of the notes list.
           </p>
         </div>
@@ -158,10 +160,10 @@ function TelegramSection() {
       </div>
       <div className="mt-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-text">Weekly summary</p>
-          <p className="text-sm text-text-muted">
-            Every Monday at {user.daily_reminder_time.slice(0, 5)}, the bot sends the week&apos;s
-            tasks. /week shows them any time.
+          <p className="text-sm font-medium text-text">Weekly summary</p>
+          <p className="text-sm text-muted">
+            Every Monday at <span className="mono">{user.daily_reminder_time.slice(0, 5)}</span>, the bot sends the week&apos;s
+            tasks. <span className="mono">/week</span> shows them any time.
           </p>
         </div>
         <Switch
@@ -211,7 +213,7 @@ function NewApiTokenDialog() {
     >
       {createdToken ? (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-text-muted">Copy this token now — it won't be shown again.</p>
+          <p className="text-sm text-muted">Copy this token now — it won&apos;t be shown again.</p>
           <CopyField value={createdToken} label="API token" />
           <Button variant="secondary" onClick={() => handleOpenChange(false)}>
             Done
@@ -220,7 +222,7 @@ function NewApiTokenDialog() {
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="token-name" className="text-sm text-text-muted">
+            <label htmlFor="token-name" className="text-xs font-medium text-muted">
               Name
             </label>
             <input
@@ -229,7 +231,7 @@ function NewApiTokenDialog() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Claude Desktop"
-              className="h-9 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+              className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
             />
           </div>
           <Button type="submit" variant="primary" disabled={!name.trim() || createToken.isPending}>
@@ -248,33 +250,33 @@ function ApiTokensSection() {
 
   return (
     <section className="border-b border-border py-8">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-serif text-lg text-text">API tokens</h2>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="h3 text-text">API tokens</h2>
         <NewApiTokenDialog />
       </div>
-      <p className="mb-4 text-sm text-text-muted">
+      <p className="mb-4 text-sm text-muted">
         Connect an MCP client (Claude Desktop, Claude Code, ...) to your notes and tasks. Point it
-        at <code className="bg-surface px-1 py-0.5 text-xs text-text">{mcpUrl}</code> with one of
-        the tokens below as a bearer token.
+        at <code className="mono">{mcpUrl}</code> with one of the tokens below as a bearer token.
       </p>
       {(tokens.data?.length ?? 0) === 0 ? (
-        <p className="text-sm text-text-muted">No tokens yet.</p>
+        <p className="text-sm text-muted">No tokens yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {tokens.data?.map((token) => (
             <li
               key={token.id}
-              className="flex items-center justify-between border border-border bg-surface px-3 py-2 text-sm"
+              className="flex items-center justify-between gap-3 rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm"
             >
               <div>
-                <div className="text-text">{token.name}</div>
-                <div className="text-xs text-text-muted">
+                <div className="font-medium text-text">{token.name}</div>
+                <div className="font-mono text-xs text-muted">
                   Created {formatDateTime(token.created_at)}
                   {token.last_used_at && <> · last used {formatDateTime(token.last_used_at)}</>}
                 </div>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={async () => {
                   const ok = await confirmAction({
                     title: `Revoke "${token.name}"?`,
@@ -284,10 +286,10 @@ function ApiTokensSection() {
                   })
                   if (ok) revokeToken.mutate(token.id)
                 }}
-                className="text-text-muted hover:text-danger"
+                className="text-muted hover:text-coral"
               >
                 Revoke
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -325,10 +327,10 @@ function VaultSection() {
 
   return (
     <section className="border-b border-border py-8">
-      <h2 className="mb-4 font-serif text-lg text-text">Obsidian vault</h2>
-      <div className="flex flex-col gap-4 max-w-sm">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-text-muted">Export everything as a .zip.</p>
+      <h2 className="h3 mb-4 text-text">Obsidian vault</h2>
+      <div className="flex max-w-sm flex-col gap-4">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm text-muted">Export everything as a .zip.</p>
           {/* A button that navigates to the download (the response is an attachment, so
               the page stays) — not a button nested inside a link. */}
           <Button variant="secondary" onClick={() => window.location.assign(vaultExportUrl())}>
@@ -337,8 +339,8 @@ function VaultSection() {
           </Button>
         </div>
 
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-text-muted">Import a vault from a .zip.</p>
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm text-muted">Import a vault from a .zip.</p>
           <Button
             variant="secondary"
             onClick={() => fileInputRef.current?.click()}
@@ -358,31 +360,37 @@ function VaultSection() {
         </div>
 
         {uploadImport.isError && (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-coral">
             {errorMessage(uploadImport.error)}
           </p>
         )}
 
         {(status === 'pending' || status === 'processing') && (
-          <p role="status" className="text-sm text-text-muted">
-            Importing… this can take a few minutes for a large vault.
-          </p>
+          <div role="status" className="flex flex-col gap-2">
+            <div className="progress indeterminate">
+              <i />
+            </div>
+            <p className="text-xs text-muted">
+              Importing… this can take a few minutes for a large vault.
+            </p>
+          </div>
         )}
 
         {status === 'done' && report && (
-          <div className="border border-border bg-surface px-3 py-2 text-sm">
+          <div className="rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm">
             <p className="text-text">
-              Imported {report.notes_imported} note{report.notes_imported === 1 ? '' : 's'} and{' '}
-              {report.attachments_imported} attachment{report.attachments_imported === 1 ? '' : 's'}
-              .
+              Imported <span className="mono">{report.notes_imported}</span> note
+              {report.notes_imported === 1 ? '' : 's'} and{' '}
+              <span className="mono">{report.attachments_imported}</span> attachment
+              {report.attachments_imported === 1 ? '' : 's'}.
             </p>
             {report.conflicts.length > 0 && (
-              <p className="mt-1 text-text-muted">
+              <p className="mt-1 text-muted">
                 {report.conflicts.length} title conflict(s) renamed.
               </p>
             )}
             {report.errors.length > 0 && (
-              <ul className="mt-1 list-disc pl-4 text-danger">
+              <ul className="mt-1 list-disc pl-4 text-coral">
                 {report.errors.map((err, i) => (
                   <li key={i}>{err}</li>
                 ))}
@@ -392,7 +400,7 @@ function VaultSection() {
         )}
 
         {status === 'failed' && (
-          <div className="border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
+          <div className="rounded-sm border border-coral/40 bg-(--coral-wash) px-3.5 py-2.5 text-sm text-coral">
             Import failed.
             {report?.errors.map((err, i) => (
               <div key={i}>{err}</div>
@@ -424,10 +432,10 @@ function PasswordSection() {
 
   return (
     <section className="border-b border-border py-8">
-      <h2 className="mb-4 font-serif text-lg text-text">Password</h2>
+      <h2 className="h3 mb-4 text-text">Password</h2>
       <form onSubmit={handleSubmit} className="flex max-w-xs flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="current-password" className="text-sm text-text-muted">
+          <label htmlFor="current-password" className="text-xs font-medium text-muted">
             Current password
           </label>
           <input
@@ -436,11 +444,11 @@ function PasswordSection() {
             autoComplete="current-password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="h-9 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+            className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="new-password" className="text-sm text-text-muted">
+          <label htmlFor="new-password" className="text-xs font-medium text-muted">
             New password
           </label>
           <input
@@ -450,18 +458,18 @@ function PasswordSection() {
             minLength={10}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="h-9 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+            className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
           />
         </div>
 
         {changePassword.isError && (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-coral">
             {changePassword.error instanceof ApiError
               ? changePassword.error.message
               : 'Something went wrong.'}
           </p>
         )}
-        {changePassword.isSuccess && <p className="text-sm text-priority-low">Password updated.</p>}
+        {changePassword.isSuccess && <p className="text-sm text-glacier">Password updated.</p>}
 
         <Button type="submit" variant="secondary" disabled={changePassword.isPending}>
           {changePassword.isPending ? 'Updating…' : 'Update password'}
@@ -478,11 +486,12 @@ function SessionsSection() {
 
   return (
     <section className="py-8">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-serif text-lg text-text">Active sessions</h2>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="h3 text-text">Active sessions</h2>
         {(sessions.data?.length ?? 0) > 1 && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={async () => {
               const ok = await confirmAction({
                 title: 'Log out everywhere?',
@@ -493,37 +502,41 @@ function SessionsSection() {
               })
               if (ok) revokeAll.mutate()
             }}
-            className="text-sm text-danger hover:underline"
+            className="text-coral hover:text-coral"
           >
             Log out everywhere
-          </button>
+          </Button>
         )}
       </div>
       <ul className="flex flex-col gap-2">
         {sessions.data?.map((session) => (
           <li
             key={session.id}
-            className="flex items-center justify-between border border-border bg-surface px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-3 rounded-sm border border-border bg-surface px-3.5 py-2.5 text-sm"
           >
             <div>
               <div className="text-text">
                 {session.user_agent || 'Unknown device'}
                 {session.is_current && (
-                  <span className="ml-2 text-xs text-text-muted">(this device)</span>
+                  <span className="tag fill c-bi ml-2">
+                    <span className="cat" />
+                    this device
+                  </span>
                 )}
               </div>
-              <div className="text-xs text-text-muted">
+              <div className="font-mono text-xs text-muted">
                 {session.ip} · since {formatDateTime(session.created_at)}
               </div>
             </div>
             {!session.is_current && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => revokeSession.mutate(session.id)}
-                className="text-text-muted hover:text-danger"
+                className="text-muted hover:text-coral"
               >
                 Revoke
-              </button>
+              </Button>
             )}
           </li>
         ))}
@@ -535,8 +548,10 @@ function SessionsSection() {
 export default function SettingsPage() {
   useDocumentTitle('Settings')
   return (
-    <div className="mx-auto max-w-xl px-6 py-8">
-      <h1 className="mb-2 font-serif text-2xl text-text">Settings</h1>
+    <div className="mx-auto max-w-2xl px-6 py-8">
+      <h1 className="h2 mb-2 text-text">
+        Workspace <span className="hl-coral">settings</span>
+      </h1>
       <AppearanceSection />
       <ProfileSection />
       <TelegramSection />

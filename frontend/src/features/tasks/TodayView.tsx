@@ -45,13 +45,15 @@ export default function TodayView() {
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-8">
-      <header className="ui-rise mb-6 grid overflow-hidden rounded-lg bg-surface sm:grid-cols-[minmax(0,1fr)_34%]">
-        <div className="flex min-w-0 flex-col justify-center gap-4 px-4 py-5 sm:px-6 sm:py-7">
+      <header className="panel ui-rise mb-6 grid overflow-hidden p-0 sm:grid-cols-[minmax(0,1fr)_36%]">
+        <div className="flex min-w-0 flex-col justify-center gap-4 px-5 py-6 sm:px-7 sm:py-7">
           <div>
-            <p className="text-sm text-text-muted">{formattedDate}</p>
-            <h1 className="mt-1 text-4xl font-extrabold tracking-tight sm:text-5xl">Today</h1>
+            <p className="font-mono text-xs text-muted">{formattedDate}</p>
+            <h1 className="h1 mt-1.5 text-text">
+              Today&apos;s <span className="hl-coral">tasks</span>
+            </h1>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Button
               variant="primary"
               disabled={openDaily.isPending}
@@ -67,12 +69,12 @@ export default function TodayView() {
         </div>
         <div
           aria-hidden="true"
-          className="relative order-first min-h-20 overflow-hidden sm:order-none"
+          className="relative order-first min-h-24 overflow-hidden border-b border-border sm:order-none sm:border-b-0 sm:border-l"
         >
           <img
             src={scene}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="pixel absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
       </header>

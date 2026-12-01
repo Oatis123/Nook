@@ -56,7 +56,7 @@ export const TaskRow = memo(function TaskRow({
           onSelect: handleToggle,
         },
       ]}
-      className="ui-task-row group relative flex items-start gap-2.5 px-3 py-2 hover:bg-surface-raised"
+      className="ui-task-row group relative flex items-start gap-2.5 rounded-sm px-3 py-2 transition-colors duration-150 hover:bg-raised/70"
     >
       <button
         type="button"
@@ -65,7 +65,7 @@ export const TaskRow = memo(function TaskRow({
         data-checked={done || undefined}
         className={clsx(
           'ui-check touch-target relative z-10 mt-0.5 h-4 w-4 shrink-0 border transition-colors duration-150',
-          done ? 'border-accent bg-accent' : 'border-border hover:border-accent',
+          done ? 'border-glacier bg-glacier' : 'border-(--line-strong) hover:border-glacier',
         )}
       />
 
@@ -86,27 +86,32 @@ export const TaskRow = memo(function TaskRow({
           <span
             className={clsx(
               'truncate text-sm',
-              done ? 'text-text-muted line-through' : 'text-text',
+              done ? 'done' : 'text-text',
             )}
           >
             {task.title}
           </span>
           {task.subtask_total_count > 0 && (
-            <span className="shrink-0 text-xs text-text-muted">
+            <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
               {task.subtask_done_count}/{task.subtask_total_count}
             </span>
           )}
         </div>
         {(task.due_date || task.tags.length > 0) && (
-          <div className="flex flex-wrap items-center gap-x-2 text-xs">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
             {task.due_date && (
-              <span className={isOverdue(task, today) ? 'text-danger' : 'text-text-muted'}>
+              <span
+                className={clsx(
+                  'font-mono text-[11px] tabular-nums',
+                  isOverdue(task, today) ? 'text-coral' : 'text-muted',
+                )}
+              >
                 {formatDate(task.due_date)}
                 {task.due_time && ` ${task.due_time.slice(0, 5)}`}
               </span>
             )}
             {task.tags.map((tag) => (
-              <span key={tag} className="text-text-muted">
+              <span key={tag} className="tag fill">
                 #{tag}
               </span>
             ))}

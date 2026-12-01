@@ -1,4 +1,4 @@
-/** Types for the vendored oatis-style vivi-cloud.js, which registers `window.ViviCloud`. */
+/** Types for the vendored oatis-style v3 vivi-cloud.js, which registers `window.ViviCloud`. */
 export type ViviState = 'idle' | 'talk' | 'think' | 'sleep' | 'annoyed' | 'happy' | 'glitch'
 
 export interface ViviInstance {
@@ -15,7 +15,7 @@ export interface ViviCloudApi {
     options?: {
       size?: number
       state?: ViviState
-      theme?: 'auto' | 'dark' | 'light' | 'cyber'
+      theme?: 'auto' | 'carbon' | 'field' | 'dark' | 'light'
       transparent?: boolean
       interactive?: boolean
       seed?: number

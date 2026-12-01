@@ -1,20 +1,22 @@
 import { useEffect, useRef } from 'react'
+import { clsx } from 'clsx'
 import '@/design/oatis/vivi-cloud.js'
 import type { ViviState } from '@/design/oatis/vivi-cloud'
 import { useResolvedTheme } from '@/lib/theme'
 
-/** Vivi, the oatis-style mascot: a small cloud of pixel static whose motion shows a state
- * — asleep in empty states, glitching when something's broken. One per screen, on a
- * plain background, scaled by whole numbers (`size` grid pixels drawn at `scale`×). */
+/** Vivi, the oatis-style v3 mascot: a cloud of glacier pixel static (with coral sparks
+ * only when annoyed) housed inside a recessed `.oled` viewfinder well. */
 export function Vivi({
   state,
   size = 48,
   scale = 2,
+  framed = true,
   className,
 }: {
   state: ViviState
   size?: number
   scale?: number
+  framed?: boolean
   className?: string
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -29,12 +31,20 @@ export function Vivi({
     return () => vivi.destroy()
   }, [state, size, theme])
 
-  return (
+  const canvas = (
     <canvas
       ref={ref}
       aria-hidden
-      className={className}
+      className={clsx('pixel', !framed && className)}
       style={{ width: size * scale, height: size * scale, imageRendering: 'pixelated' }}
     />
+  )
+
+  if (!framed) return canvas
+
+  return (
+    <div className={clsx('oled inline-flex items-center justify-center p-2.5', className)}>
+      {canvas}
+    </div>
   )
 }

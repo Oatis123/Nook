@@ -19,6 +19,7 @@ import { buildWikilinkIndex } from '@/features/notes/wikilinkIndex'
 import { buildAttachmentIndex, type AttachmentIndex } from '@/features/notes/attachmentIndex'
 import { attachmentDownloadUrl } from '@/features/attachments/api'
 import type { Attachment, Folder } from '@/lib/types'
+import type { ResolvedTheme } from '@/lib/theme'
 import type { NoteLinkTarget } from '@/features/notes/hooks'
 
 type AttrEntry = string | [string, ...unknown[]]
@@ -93,23 +94,21 @@ class LruCache<V> {
  * Shiki was most of the cost of each render. One per theme: Shiki's cache key is just
  * language + code. Cached fragments are safe to reuse because rehype-sanitize builds a
  * new tree rather than mutating them. */
-const highlightCaches = {
-  light: new LruCache<HastRoot>(300),
-  dark: new LruCache<HastRoot>(300),
-  cyber: new LruCache<HastRoot>(300),
+const highlightCaches: Record<ResolvedTheme, LruCache<HastRoot>> = {
+  carbon: new LruCache<HastRoot>(300),
+  field: new LruCache<HastRoot>(300),
 }
 
 /** Shiki theme per resolved app theme. */
-const shikiThemes = {
-  light: 'moss-bookish-light',
-  dark: 'moss-bookish-dark',
-  cyber: 'moss-bookish-cyber',
-} as const
+const shikiThemes: Record<ResolvedTheme, string> = {
+  carbon: 'oatis-carbon',
+  field: 'oatis-field',
+}
 
 /** What a render depends on besides the text: plain data, so it can be posted to the
  * worker (the lookup indexes are rebuilt from it there). */
 export interface PreviewContext {
-  theme: 'light' | 'dark' | 'cyber'
+  theme: ResolvedTheme
   notes: NoteLinkTarget[]
   folders: Pick<Folder, 'id' | 'name' | 'parent_id'>[]
   attachments: Pick<Attachment, 'id' | 'filename' | 'mime' | 'folder_id'>[]
@@ -294,6 +293,20 @@ function remarkAttachmentImages(attachmentIndex: AttachmentIndex, noteFolderId?:
   }
 }
 
+/** Marks fenced code blocks (<pre>) as recessed `.oled` wells with v3 viewfinder brackets. */
+function rehypeOledCodeBlocks() {
+  return (tree: HastRoot) => {
+    visit(tree, 'element', (node) => {
+      if (node.tagName !== 'pre') return
+      const classes = Array.isArray(node.properties.className)
+        ? [...node.properties.className]
+        : []
+      if (!classes.includes('oled')) classes.push('oled')
+      node.properties.className = classes
+    })
+  }
+}
+
 /** Without a highlighter, the pipeline for notes with no fenced code in a language —
  * Shiki only ever touches those blocks, so its WebAssembly engine and grammars aren't
  * fetched at all for them; likewise KaTeX for notes without formulas. */
@@ -330,7 +343,8 @@ function buildProcessor(
     )
     .use(rehypeSanitize, sanitizeSchema)
     .use(renderMath ? [[rehypeMath, renderMath]] : [])
-    .use(rehypeTaskItems) as unknown as Processor
+    .use(rehypeTaskItems)
+    .use(rehypeOledCodeBlocks) as unknown as Processor
 }
 
 let mathModule: Promise<RenderMath | null> | null = null

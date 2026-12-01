@@ -14,7 +14,7 @@ export function ConnectionBanner() {
   return (
     <div
       role="status"
-      className="flex shrink-0 items-center gap-2.5 border-b border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
+      className="flex shrink-0 items-center gap-2.5 border-b border-coral/30 bg-(--coral-wash) px-4 py-2 text-sm text-coral"
     >
       <TriangleAlert size={15} strokeWidth={1.5} className="shrink-0" />
       <span className="flex-1">

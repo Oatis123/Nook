@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createPreviewRenderer } from '@/features/notes/previewPipeline'
 
-const context = { theme: 'light' as const, notes: [], folders: [], attachments: [] }
+const context = { theme: 'field' as const, notes: [], folders: [], attachments: [] }
 
 describe('preview blocks', () => {
   it('sends back only the blocks that changed, wherever they moved', async () => {
@@ -52,8 +52,20 @@ describe('preview blocks', () => {
     expect(html).toContain('"katex-display"')
     // The display formula isn't taken for a code block by the highlighter…
     expect(html).not.toContain('int_0^1 x^2')
-    // …while the real one is still highlighted.
+    // …while the real one is still highlighted inside a recessed .oled well.
     expect(html).toMatch(/"style":"color:#[0-9A-Fa-f]{6}"/)
+    expect(html).toContain('"oled"')
+  })
+
+  it('marks fenced code blocks as .oled in both carbon and field themes', async () => {
+    for (const theme of ['carbon', 'field'] as const) {
+      const renderer = createPreviewRenderer()
+      renderer.setContext({ ...context, theme })
+      const result = await renderer.render('```ts\nconst x = 1\n```\n\n```\nplain\n```', new Set())
+      const html = JSON.stringify(result.blocks)
+      expect(html).toContain('"oled"')
+      expect(html).toMatch(/"style":"color:#[0-9A-Fa-f]{6}"/)
+    }
   })
 
   it('keeps dollar amounts as text', async () => {
@@ -119,7 +131,7 @@ describe('preview blocks', () => {
   it('resolves standard Markdown images and wikilink embeds in prose and tables', async () => {
     const renderer = createPreviewRenderer()
     renderer.setContext({
-      theme: 'light',
+      theme: 'field',
       notes: [],
       folders: [
         { id: 'f-course', name: 'Математический анализ 1', parent_id: null },
@@ -251,7 +263,7 @@ course: Математический анализ 1
 - Дифференциальное исчисление функций многих переменных -> Условный экстремум. Наибольшее и наименьшее значения функции`
 
     renderer.setContext({
-      theme: 'dark',
+      theme: 'carbon',
       notes: [
         { id: 'n1', title: '01 - Правила введения ответов', folder_id: 'f-matan' },
         { id: 'n2', title: '02 - Графики элементарных функций', folder_id: 'f-matan' },

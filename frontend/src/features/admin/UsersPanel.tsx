@@ -44,17 +44,17 @@ export function UsersPanel() {
     <div className="flex flex-col gap-4">
       {!users.data && <QueryState query={users} compact />}
       {users.data && (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-sm">
+        <div className="panel overflow-x-auto p-0">
+          <table className="tbl min-w-[640px]">
             <thead>
-              <tr className="border-b border-border text-left text-text-muted">
-                <th className="py-2 font-normal">Username</th>
-                <th className="py-2 font-normal">Role</th>
-                <th className="py-2 font-normal">Status</th>
-                <th className="py-2 font-normal">Telegram</th>
-                <th className="py-2 font-normal">Registered</th>
-                <th className="py-2 font-normal">Last login</th>
-                <th className="py-2 font-normal" />
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Telegram</th>
+                <th>Registered</th>
+                <th>Last login</th>
+                <th className="r" />
               </tr>
             </thead>
             <tbody>
@@ -134,23 +134,23 @@ export function UsersPanel() {
                 ]
 
                 return (
-                  <tr key={user.id} className="border-b border-border last:border-b-0">
-                    <td className="py-2.5">{user.username}</td>
-                    <td className="py-2.5 capitalize text-text-muted">{user.role}</td>
-                    <td
-                      className={clsx(
-                        'py-2.5',
-                        user.is_active ? 'text-priority-low' : 'text-text-muted',
-                      )}
-                    >
-                      {user.is_active ? 'Active' : 'Inactive'}
+                  <tr key={user.id}>
+                    <td className="font-medium text-text">{user.username}</td>
+                    <td className="capitalize text-muted">{user.role}</td>
+                    <td>
+                      <span
+                        className={clsx('tag fill', user.is_active ? 'c-bi' : 'text-muted')}
+                      >
+                        <span className="cat" />
+                        {user.is_active ? 'Active' : 'Inactive'}
+                      </span>
                     </td>
-                    <td className="py-2.5 text-text-muted">
-                      {user.telegram_linked ? 'Linked' : '—'}
+                    <td className="text-muted">{user.telegram_linked ? 'Linked' : '—'}</td>
+                    <td className="font-mono text-xs text-muted">{formatDate(user.created_at)}</td>
+                    <td className="font-mono text-xs text-muted">
+                      {formatDate(user.last_login_at)}
                     </td>
-                    <td className="py-2.5 text-text-muted">{formatDate(user.created_at)}</td>
-                    <td className="py-2.5 text-text-muted">{formatDate(user.last_login_at)}</td>
-                    <td className="py-2.5 text-right">
+                    <td className="r">
                       <DropdownMenu
                         items={items}
                         trigger={

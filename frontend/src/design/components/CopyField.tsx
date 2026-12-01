@@ -40,7 +40,7 @@ export function CopyField({ value, label }: { value: string; label: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 border border-border bg-surface px-3 py-2">
+    <div className="flex items-center gap-2 rounded-sm border border-line bg-raised px-3 py-2">
       <input
         ref={inputRef}
         readOnly
@@ -53,14 +53,14 @@ export function CopyField({ value, label }: { value: string; label: string }) {
         type="button"
         onClick={handleCopy}
         aria-label={copied ? 'Copied' : `Copy ${label.toLowerCase()}`}
-        className="flex shrink-0 items-center gap-1 text-xs text-text-muted hover:text-text"
+        className="flex shrink-0 items-center gap-1 rounded-xs px-1.5 py-0.5 text-xs text-muted transition-colors hover:text-text"
       >
         {copied ? (
           <>
-            <Check size={15} strokeWidth={1.5} /> Copied
+            <Check size={15} strokeWidth={1.75} className="text-glacier" /> Copied
           </>
         ) : (
-          <Copy size={15} strokeWidth={1.5} />
+          <Copy size={15} strokeWidth={1.75} />
         )}
       </button>
     </div>

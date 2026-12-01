@@ -3,6 +3,7 @@ import { Send } from '@/design/icons'
 import { APP_NAME } from '@/lib/env'
 import { Button } from '@/design/components/Button'
 import { QrCode } from '@/design/components/QrCode'
+import { Vivi } from '@/design/components/Vivi'
 import { useCreateTelegramLinkToken, useCurrentUser, useLogout } from '@/features/auth/hooks'
 
 /** Blocks the whole app until Telegram is connected — spec §5.1 step 4 / §5.2, and
@@ -31,58 +32,61 @@ export function TelegramGate() {
   }, [expiresAt])
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-bg px-4 text-center">
-      <Send size={28} strokeWidth={1.5} className="text-accent" />
-      <div>
-        <h1 className="mb-2 font-serif text-2xl text-text">Connect Telegram</h1>
-        <p className="mx-auto max-w-sm text-sm text-text-muted">
-          {APP_NAME} uses Telegram for reminders and quick task capture. Connect your account to
-          continue — this is a one-time step.
-        </p>
-      </div>
-
-      {createLinkToken.data && (
-        <>
-          <QrCode value={createLinkToken.data.deep_link_url} />
-          <a
-            href={createLinkToken.data.deep_link_url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-accent hover:underline"
-          >
-            Open in Telegram
-          </a>
-          <button
-            type="button"
-            onClick={() => createLinkToken.mutate()}
-            disabled={createLinkToken.isPending}
-            className="text-xs text-text-muted hover:text-text disabled:opacity-50"
-          >
-            Link not working? Get a new one
-          </button>
-        </>
-      )}
-
-      {createLinkToken.isPending && !createLinkToken.data && (
-        <div className="h-[200px] w-[200px] animate-pulse bg-surface" />
-      )}
-
-      {createLinkToken.isError && (
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-sm text-danger">Couldn't create a connection link.</p>
-          <Button variant="secondary" onClick={() => createLinkToken.mutate()}>
-            Try again
-          </Button>
+    <div className="flex min-h-dvh items-center justify-center bg-bg px-4 py-8">
+      <div className="panel flex w-full max-w-md flex-col items-center gap-5 p-6 text-center sm:p-8">
+        <Vivi state="idle" />
+        <div>
+          <h1 className="h2 text-text">
+            Connect <span className="hl-coral">Telegram</span>
+          </h1>
+          <p className="mx-auto mt-2 max-w-sm font-(family-name:--font-prose) text-sm leading-relaxed text-muted">
+            {APP_NAME} uses Telegram for reminders and quick task capture. Connect your account to
+            continue — this is a one-time step.
+          </p>
         </div>
-      )}
 
-      <button
-        type="button"
-        onClick={() => logout.mutate()}
-        className="text-sm text-text-muted hover:text-text"
-      >
-        Log out
-      </button>
+        {createLinkToken.data && (
+          <>
+            <div className="rounded-md border border-border bg-raised p-3">
+              <QrCode value={createLinkToken.data.deep_link_url} />
+            </div>
+            <a
+              href={createLinkToken.data.deep_link_url}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary no-underline"
+            >
+              <Send size={15} strokeWidth={1.5} />
+              Open in Telegram
+            </a>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => createLinkToken.mutate()}
+              disabled={createLinkToken.isPending}
+            >
+              Link not working? Get a new one
+            </Button>
+          </>
+        )}
+
+        {createLinkToken.isPending && !createLinkToken.data && (
+          <div className="h-[200px] w-[200px] animate-pulse rounded-md border border-border bg-raised" />
+        )}
+
+        {createLinkToken.isError && (
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-sm text-coral">Couldn&apos;t create a connection link.</p>
+            <Button variant="secondary" onClick={() => createLinkToken.mutate()}>
+              Try again
+            </Button>
+          </div>
+        )}
+
+        <Button variant="ghost" size="sm" onClick={() => logout.mutate()}>
+          Log out
+        </Button>
+      </div>
     </div>
   )
 }

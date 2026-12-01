@@ -72,7 +72,7 @@ export function Dialog({
             }
           }}
           className={[
-            'ui-dialog fixed z-50 overscroll-contain border border-border bg-surface-raised p-5 animate-fade-in',
+            'ui-dialog fixed z-50 overscroll-contain border border-line-strong bg-surface p-5 animate-fade-in',
             placement === 'right'
               ? 'ui-glass inset-y-2 right-2 flex w-[calc(100vw-1rem)] max-w-sm flex-col overflow-hidden sm:inset-y-4 sm:right-4'
               : [
@@ -86,11 +86,11 @@ export function Dialog({
         >
           <div className="ui-dialog-header mb-3 flex items-start justify-between gap-4">
             <div>
-              <RadixDialog.Title className="ui-dialog-title font-serif text-lg text-text">
+              <RadixDialog.Title className="ui-dialog-title text-lg text-text">
                 {title}
               </RadixDialog.Title>
               {description && (
-                <RadixDialog.Description className="mt-1 text-sm text-text-muted">
+                <RadixDialog.Description className="mt-1 text-sm text-muted">
                   {description}
                 </RadixDialog.Description>
               )}
@@ -99,9 +99,9 @@ export function Dialog({
               <RadixDialog.Close asChild>
                 <button
                   aria-label="Close"
-                  className="ui-dialog-close p-1 text-text-muted hover:bg-surface hover:text-text"
+                  className="ui-dialog-close p-1.5 text-muted hover:bg-raised hover:text-text"
                 >
-                  <X size={16} strokeWidth={1.5} />
+                  <X size={16} strokeWidth={1.75} />
                 </button>
               </RadixDialog.Close>
             )}

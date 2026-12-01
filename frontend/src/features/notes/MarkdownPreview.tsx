@@ -165,10 +165,10 @@ export const MarkdownPreview = memo(function MarkdownPreview({
           setTree({
             nodes: (
               <div className="space-y-2">
-                <p className="text-danger">Couldn't render this note.</p>
+                <p className="text-coral">Couldn't render this note.</p>
                 <button
                   type="button"
-                  className="text-sm text-accent underline"
+                  className="btn btn-sm"
                   onClick={() => setHighlighterAttempt((n) => n + 1)}
                 >
                   Retry
@@ -252,11 +252,11 @@ export const MarkdownPreview = memo(function MarkdownPreview({
 
   if (highlighterError) {
     return (
-      <div className="markdown-preview" onClick={handleClick}>
-        <p className="text-danger">Couldn't load the preview.</p>
+      <div className="markdown-preview prose" onClick={handleClick}>
+        <p className="text-coral">Couldn't load the preview.</p>
         <button
           type="button"
-          className="text-sm text-accent underline"
+          className="btn btn-sm"
           onClick={() => {
             setHighlighterError(false)
             setHighlighterAttempt((n) => n + 1)
@@ -270,10 +270,10 @@ export const MarkdownPreview = memo(function MarkdownPreview({
 
   return (
     <TasksClickable.Provider value={onToggleTask !== undefined}>
-      <div className="markdown-preview" onClick={handleClick}>
+      <div className="markdown-preview prose" onClick={handleClick}>
         {tree?.nodes ?? (
-          <p className="text-sm text-text-muted">
-            <span className="spin" /> rendering
+          <p className="flex items-center gap-2 font-sans text-sm text-muted">
+            <span className="spinner" /> Rendering
           </p>
         )}
       </div>

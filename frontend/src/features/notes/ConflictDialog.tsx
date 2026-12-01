@@ -28,7 +28,7 @@ export function ConflictDialog({
         <button
           type="button"
           onClick={() => setShowDiff((v) => !v)}
-          className="self-start text-sm text-accent hover:underline"
+          className="btn btn-ghost btn-sm self-start"
         >
           {showDiff ? 'Hide comparison' : 'Show comparison'}
         </button>
@@ -36,14 +36,14 @@ export function ConflictDialog({
         {showDiff && (
           <div className="grid max-h-64 grid-cols-2 gap-3 overflow-y-auto text-xs">
             <div>
-              <p className="mb-1 font-medium text-text-muted">Yours</p>
-              <pre className="whitespace-pre-wrap border border-border bg-surface p-2 font-mono">
+              <p className="mb-1.5 font-mono text-xs text-muted">Yours</p>
+              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">
                 {myContent}
               </pre>
             </div>
             <div>
-              <p className="mb-1 font-medium text-text-muted">Server</p>
-              <pre className="whitespace-pre-wrap border border-border bg-surface p-2 font-mono">
+              <p className="mb-1.5 font-mono text-xs text-muted">Server</p>
+              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">
                 {serverContent}
               </pre>
             </div>

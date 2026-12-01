@@ -38,35 +38,31 @@ export function TelegramLoginPanel({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <button
-        type="button"
-        onClick={onBack}
-        className="flex items-center gap-1 self-start text-sm text-text-muted hover:text-text"
-      >
+      <Button variant="ghost" size="sm" onClick={onBack} className="self-start">
         <ArrowLeft size={14} strokeWidth={1.5} />
         Back to password
-      </button>
+      </Button>
 
-      <p className="text-sm text-text-muted">
-        Scan with Telegram, or open the link on this device.
-      </p>
+      <p className="text-sm text-muted">Scan with Telegram, or open the link on this device.</p>
 
       {createToken.data && (
         <>
-          <QrCode value={createToken.data.deep_link_url} />
+          <div className="rounded-md border border-border bg-raised p-2.5">
+            <QrCode value={createToken.data.deep_link_url} />
+          </div>
           <a
             href={createToken.data.deep_link_url}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-accent hover:underline"
+            className="btn btn-primary no-underline"
           >
             Open in Telegram
           </a>
           {createToken.data.confirm_code && (
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-sm text-text-muted">In Telegram, tap this code to confirm:</p>
+            <div className="flex flex-col items-center gap-1.5">
+              <p className="text-xs text-muted">In Telegram, tap this code to confirm:</p>
               <p
-                className="font-mono text-3xl tracking-widest text-text"
+                className="rounded-sm border border-border bg-raised px-4 py-1.5 font-mono text-2xl tracking-widest text-text"
                 aria-label={`Confirmation code ${createToken.data.confirm_code}`}
               >
                 {createToken.data.confirm_code}
@@ -76,11 +72,13 @@ export function TelegramLoginPanel({ onBack }: { onBack: () => void }) {
         </>
       )}
 
-      {createToken.isPending && <div className="h-[200px] w-[200px] animate-pulse bg-surface" />}
+      {createToken.isPending && (
+        <div className="h-[200px] w-[200px] animate-pulse rounded-md border border-border bg-raised" />
+      )}
 
       {createToken.isError && (
         <div role="alert" className="flex flex-col items-center gap-2">
-          <p className="text-sm text-danger">{errorMessage(createToken.error)}</p>
+          <p className="text-sm text-coral">{errorMessage(createToken.error)}</p>
           <Button variant="secondary" onClick={requestNewToken}>
             Try again
           </Button>
@@ -88,10 +86,10 @@ export function TelegramLoginPanel({ onBack }: { onBack: () => void }) {
       )}
 
       {status.data?.status === 'denied' && (
-        <p className="text-sm text-danger">Login was denied. Try again.</p>
+        <p className="text-sm text-coral">Login was denied. Try again.</p>
       )}
       {status.data?.status === 'expired' && (
-        <p className="text-sm text-danger">This link expired.</p>
+        <p className="text-sm text-coral">This link expired.</p>
       )}
       {(status.data?.status === 'denied' || status.data?.status === 'expired') && (
         <Button variant="secondary" onClick={requestNewToken}>

@@ -8,7 +8,11 @@ import { AddTaskButton } from '@/features/tasks/AddTaskButton'
 import { TaskGroupedList } from '@/features/tasks/TaskGroupedList'
 import { TaskDetailDialog } from '@/features/tasks/TaskDetailDialog'
 import { groupByDate, groupByPriority, noGrouping } from '@/features/tasks/groupTasks'
-import { LIST_ICON_COMPONENT, listColorVar } from '@/features/tasks/listStyle'
+import {
+  LIST_ICON_COMPONENT,
+  listCategoryClass,
+  listColorVar,
+} from '@/features/tasks/listStyle'
 import type { Task } from '@/lib/types'
 import { QueryState } from '@/design/components/QueryState'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
@@ -34,6 +38,7 @@ export default function ListView() {
   if (!tasksQuery.data) return <QueryState query={tasksQuery} />
 
   const Icon = LIST_ICON_COMPONENT[list.icon]
+  const catClass = listCategoryClass(list.color)
   const groups =
     groupBy === 'priority'
       ? groupByPriority(tasksQuery.data)
@@ -43,34 +48,31 @@ export default function ListView() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-8">
-      <div className="mb-6 flex items-center gap-2.5">
+      <div className="mb-6 flex items-center gap-3">
+        <span className={clsx('cat', catClass)} aria-hidden="true" />
         <Icon size={20} strokeWidth={1.5} style={{ color: listColorVar(list.color) }} />
-        <h1 className="font-serif text-2xl text-text">{list.name}</h1>
+        <h1 className="h2 text-text">{list.name}</h1>
       </div>
 
       <div className="mb-4">
         <AddTaskButton listId={listId} />
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-4">
-        <div className="inline-flex border border-border bg-bg p-0.5 text-sm">
+      <div className="mb-5 flex flex-wrap items-center gap-4">
+        <div className="toggle" role="group" aria-label="Group tasks">
           {(['none', 'date', 'priority'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
+              aria-pressed={groupBy === mode}
               onClick={() => setGroupBy(mode)}
-              className={clsx(
-                'px-2.5 py-1 capitalize transition-colors duration-150',
-                groupBy === mode
-                  ? 'bg-surface-raised text-text'
-                  : 'text-text-muted hover:text-text',
-              )}
+              className="capitalize"
             >
               {mode === 'none' ? 'No grouping' : mode}
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <Switch
             checked={showCompleted}
             onCheckedChange={setShowCompleted}

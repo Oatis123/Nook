@@ -5,36 +5,42 @@ describe('theme store', () => {
   beforeEach(() => {
     localStorage.clear()
     document.documentElement.removeAttribute('data-theme')
-    useThemeStore.setState({ preference: 'system' })
+    useThemeStore.setState({ preference: 'carbon' })
   })
 
-  it('defaults to system', () => {
-    expect(useThemeStore.getState().preference).toBe('system')
-    expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
+  it('defaults to carbon', async () => {
+    vi.resetModules()
+    const { useThemeStore: freshStore } = await import('@/lib/theme')
+    expect(freshStore.getState().preference).toBe('carbon')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('carbon')
   })
 
   it('sets data-theme and persists the preference on explicit choice', () => {
-    useThemeStore.getState().setPreference('dark')
+    useThemeStore.getState().setPreference('field')
 
-    expect(useThemeStore.getState().preference).toBe('dark')
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
-    expect(localStorage.getItem('nook-theme')).toBe('dark')
+    expect(useThemeStore.getState().preference).toBe('field')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('field')
+    expect(localStorage.getItem('nook-theme')).toBe('field')
   })
 
-  it('sets the dark-only cyber theme and persists it', () => {
-    useThemeStore.getState().setPreference('cyber')
+  it('maps legacy light, dark, and cyber localStorage values to v3 themes', async () => {
+    localStorage.setItem('nook-theme', 'light')
+    vi.resetModules()
+    const lightMod = await import('@/lib/theme')
+    expect(lightMod.useThemeStore.getState().preference).toBe('field')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('field')
 
-    expect(useThemeStore.getState().preference).toBe('cyber')
-    expect(document.documentElement.getAttribute('data-theme')).toBe('cyber')
-    expect(localStorage.getItem('nook-theme')).toBe('cyber')
-  })
+    localStorage.setItem('nook-theme', 'dark')
+    vi.resetModules()
+    const darkMod = await import('@/lib/theme')
+    expect(darkMod.useThemeStore.getState().preference).toBe('carbon')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('carbon')
 
-  it('removes data-theme when switching back to system', () => {
-    useThemeStore.getState().setPreference('light')
-    useThemeStore.getState().setPreference('system')
-
-    expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
-    expect(localStorage.getItem('nook-theme')).toBe('system')
+    localStorage.setItem('nook-theme', 'cyber')
+    vi.resetModules()
+    const cyberMod = await import('@/lib/theme')
+    expect(cyberMod.useThemeStore.getState().preference).toBe('carbon')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('carbon')
   })
 
   it('always applies the Oatis skin, whatever an old version stored', async () => {
@@ -47,9 +53,9 @@ describe('theme store', () => {
   })
 
   it('ignores a transition origin when view transitions are unavailable', () => {
-    useThemeStore.getState().setPreference('dark', { x: 10, y: 20 })
+    useThemeStore.getState().setPreference('field', { x: 10, y: 20 })
 
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('field')
     expect(document.documentElement.classList.contains('theme-transition')).toBe(false)
   })
 })

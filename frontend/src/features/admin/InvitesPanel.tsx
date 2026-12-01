@@ -11,10 +11,10 @@ import { confirmAction } from '@/lib/confirm'
 import { CopyField } from '@/design/components/CopyField'
 
 const STATUS_STYLES: Record<InviteStatus, string> = {
-  active: 'text-priority-low',
-  used: 'text-text-muted',
-  expired: 'text-text-muted',
-  revoked: 'text-danger',
+  active: 'tag fill c-bi',
+  used: 'tag fill text-muted',
+  expired: 'tag fill text-muted',
+  revoked: 'tag fill c-prop',
 }
 
 function NewInviteDialog() {
@@ -71,18 +71,18 @@ function NewInviteDialog() {
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="comment" className="text-sm text-text-muted">
+            <label htmlFor="comment" className="text-xs font-medium text-muted">
               Comment (optional)
             </label>
             <input
               id="comment"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              className="h-9 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+              className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="expires" className="text-sm text-text-muted">
+            <label htmlFor="expires" className="text-xs font-medium text-muted">
               Expires in (days)
             </label>
             <input
@@ -92,7 +92,7 @@ function NewInviteDialog() {
               max={365}
               value={expiresInDays}
               onChange={(e) => setExpiresInDays(e.target.value)}
-              className="h-9 w-24 border border-border bg-surface-raised px-3 text-sm outline-none focus-visible:border-accent"
+              className="h-[38px] w-28 rounded-sm border px-3 font-mono text-sm outline-none"
             />
           </div>
           <Button type="submit" variant="primary" disabled={createInvite.isPending}>
@@ -119,30 +119,36 @@ export function InvitesPanel() {
       )}
 
       {invites.data && invites.data.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
+        <div className="panel overflow-x-auto p-0">
+          <table className="tbl min-w-[520px]">
             <thead>
-              <tr className="border-b border-border text-left text-text-muted">
-                <th className="py-2 font-normal">Comment</th>
-                <th className="py-2 font-normal">Status</th>
-                <th className="py-2 font-normal">Used by</th>
-                <th className="py-2 font-normal">Expires</th>
-                <th className="py-2 font-normal" />
+              <tr>
+                <th>Comment</th>
+                <th>Status</th>
+                <th>Used by</th>
+                <th>Expires</th>
+                <th className="r" />
               </tr>
             </thead>
             <tbody>
               {invites.data.map((invite: Invite) => (
-                <tr key={invite.id} className="border-b border-border last:border-b-0">
-                  <td className="py-2.5">{invite.comment || '—'}</td>
-                  <td className={clsx('py-2.5 capitalize', STATUS_STYLES[invite.status])}>
-                    {invite.status}
+                <tr key={invite.id}>
+                  <td>{invite.comment || '—'}</td>
+                  <td>
+                    <span className={clsx('capitalize', STATUS_STYLES[invite.status])}>
+                      <span className="cat" />
+                      {invite.status}
+                    </span>
                   </td>
-                  <td className="py-2.5">{invite.used_by_username || '—'}</td>
-                  <td className="py-2.5 text-text-muted">{formatDate(invite.expires_at)}</td>
-                  <td className="py-2.5 text-right">
+                  <td className="text-muted">{invite.used_by_username || '—'}</td>
+                  <td className="font-mono text-xs text-muted">
+                    {formatDate(invite.expires_at)}
+                  </td>
+                  <td className="r">
                     {invite.status === 'active' && (
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         onClick={async () => {
                           const ok = await confirmAction({
                             title: 'Revoke invite?',
@@ -152,10 +158,10 @@ export function InvitesPanel() {
                           })
                           if (ok) revokeInvite.mutate(invite.id)
                         }}
-                        className="text-text-muted hover:text-danger"
+                        className="text-muted hover:text-coral"
                       >
                         Revoke
-                      </button>
+                      </Button>
                     )}
                   </td>
                 </tr>

@@ -51,7 +51,9 @@ export default function UpcomingView() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-8">
-      <h1 className="mb-6 font-serif text-2xl text-text">Upcoming</h1>
+      <h1 className="h2 mb-6 text-text">
+        Upcoming <span className="hl-coral">tasks</span>
+      </h1>
 
       <div className="mb-4">
         <AddTaskButton />

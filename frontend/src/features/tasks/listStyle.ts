@@ -85,6 +85,14 @@ export function listColorOption(color: TaskListColor): TaskListColor {
   return `palette-${((n - 1) % LIST_COLOR_OPTIONS.length) + 1}` as TaskListColor
 }
 
+export const LIST_CATEGORY_CLASSES = ['c-bi', 'c-fn', 'c-type', 'c-prop', 'c-kw'] as const
+
+/** Maps a stored palette-1..12 color onto the five v3 category ink utility classes. */
+export function listCategoryClass(color: TaskListColor): string {
+  const n = Number(color.replace('palette-', ''))
+  return LIST_CATEGORY_CLASSES[((n - 1) % LIST_CATEGORY_CLASSES.length + 5) % 5]
+}
+
 export function listColorVar(color: TaskListColor): string {
   return `var(--${color})`
 }

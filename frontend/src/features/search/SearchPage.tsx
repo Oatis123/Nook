@@ -28,7 +28,7 @@ function renderSnippet(snippet: string) {
   }
   return parts.map((part, i) =>
     part.highlighted ? (
-      <mark key={i} className="bg-accent/25 text-text">
+      <mark key={i} className="rounded-[var(--r-xs)] bg-glacier-wash px-0.5 text-glacier">
         {part.text}
       </mark>
     ) : (
@@ -60,9 +60,11 @@ export default function SearchPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-8">
-      <h1 className="mb-4 font-serif text-2xl text-text">Search</h1>
-      <div className="ui-search-field ui-glass sticky top-3 z-10 mb-2 flex min-h-11 items-center gap-2.5 border border-border bg-surface-raised px-4 py-2">
-        <SearchIcon size={16} strokeWidth={1.5} className="text-text-muted" />
+      <h1 className="h2 mb-4 text-text">
+        Search <span className="hl-coral">notes</span>
+      </h1>
+      <div className="ui-search-field ui-glass sticky top-3 z-10 mb-2 flex min-h-11 items-center gap-2.5 rounded-sm border border-line-strong bg-raised px-3.5 py-2">
+        <SearchIcon size={16} strokeWidth={1.5} className="shrink-0 text-muted" />
         <input
           ref={inputRef}
           autoFocus
@@ -70,10 +72,10 @@ export default function SearchPage() {
           onChange={(e) => setRawQuery(e.target.value)}
           aria-label="Search notes"
           placeholder="Search notes…"
-          className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
+          className="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted"
         />
       </div>
-      <p className="mb-6 text-xs text-text-muted">
+      <p className="mb-6 font-mono text-xs text-muted">
         Filters: <code>tag:name</code>, <code>path:folder</code>
       </p>
 
@@ -88,18 +90,18 @@ export default function SearchPage() {
               <button
                 type="button"
                 onClick={() => navigate(`/notes/${result.id}`)}
-                className="block w-full border border-border bg-surface px-3 py-2 text-left text-sm hover:bg-surface-raised"
+                className="ui-nav-item block w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-left text-sm transition-colors hover:border-line-strong hover:bg-raised"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-text">{result.title}</span>
+                  <span className="truncate font-medium text-text">{result.title}</span>
                   {result.folder_id && folderNameById.get(result.folder_id) && (
-                    <span className="shrink-0 text-xs text-text-muted">
+                    <span className="shrink-0 font-mono text-xs text-muted">
                       {folderNameById.get(result.folder_id)}
                     </span>
                   )}
                 </div>
                 {result.snippet && (
-                  <p className="mt-1 line-clamp-2 text-xs text-text-muted">
+                  <p className="mt-1 line-clamp-2 font-serif text-sm text-prose">
                     {renderSnippet(result.snippet)}
                   </p>
                 )}

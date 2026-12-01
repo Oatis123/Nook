@@ -18,4 +18,23 @@ describe('Button', () => {
     render(<Button disabled>Save</Button>)
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled()
   })
+
+  it('exposes data-variant and data-size attributes for v3 keycap styling', () => {
+    render(
+      <>
+        <Button variant="primary">Create</Button>
+        <Button variant="soft" size="sm">
+          Filter
+        </Button>
+      </>,
+    )
+
+    const primary = screen.getByRole('button', { name: 'Create' })
+    expect(primary).toHaveAttribute('data-variant', 'primary')
+    expect(primary).toHaveAttribute('data-size', 'md')
+
+    const soft = screen.getByRole('button', { name: 'Filter' })
+    expect(soft).toHaveAttribute('data-variant', 'soft')
+    expect(soft).toHaveAttribute('data-size', 'sm')
+  })
 })

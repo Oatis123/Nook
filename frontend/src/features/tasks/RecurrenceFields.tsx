@@ -3,8 +3,7 @@ import { DateField } from '@/design/components/DateTimeFields'
 import type { RecurrenceFreq, RecurrenceInput } from '@/lib/types'
 
 const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const selectClass =
-  'h-8 border border-border bg-surface-raised px-2 text-sm outline-none focus-visible:border-accent'
+const selectClass = 'h-8 rounded-sm border px-2 text-sm outline-none'
 
 /** The interval/frequency/weekday/monthly/end-condition fields shared by the inline
  * recurring-mode form (TaskCreateDialog) and the edit popup (RecurrencePicker). */
@@ -48,7 +47,7 @@ export function RecurrenceFields({
       </div>
 
       {value.freq === 'weekly' && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1.5">
           {WEEKDAY_LABELS.map((label, i) => (
             <button
               key={label}
@@ -56,10 +55,10 @@ export function RecurrenceFields({
               aria-pressed={(value.by_weekday ?? []).includes(i)}
               onClick={() => toggleWeekday(i)}
               className={clsx(
-                'h-8 w-10 rounded-full border text-xs transition-colors duration-150',
+                'h-8 w-10 rounded-sm border text-xs font-medium transition-colors duration-150',
                 (value.by_weekday ?? []).includes(i)
-                  ? 'border-transparent bg-(--accent-wash) text-accent'
-                  : 'border-border text-text-muted hover:text-text',
+                  ? 'border-glacier bg-(--glacier-wash) text-glacier'
+                  : 'border-line bg-surface text-muted hover:border-(--line-strong) hover:text-text',
               )}
             >
               {label}
@@ -110,7 +109,7 @@ export function RecurrenceFields({
       )}
 
       <div>
-        <p className="mb-1.5 text-xs font-medium lowercase text-text-muted">Ends</p>
+        <p className="mb-1.5 font-mono text-xs font-medium text-muted">Ends</p>
         <div className="flex flex-col gap-2 text-sm">
           <label className="flex items-center gap-2">
             <input

@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useResolvedTheme } from '@/lib/theme'
 
-/** The QR keeps a light plate so it stays scannable; only its ink follows the theme. */
+/** The QR keeps a crisp high-contrast plate so it stays scannable; ink follows Carbon & Field. */
 const QR_COLORS = {
-  light: { dark: '#1A1A15', light: '#FBF9F3' },
-  dark: { dark: '#0F100C', light: '#EEECE0' },
-  cyber: { dark: '#0A0912', light: '#EDEBFA' },
+  carbon: { dark: '#0B0B0C', light: '#F2F2F4' },
+  field: { dark: '#122328', light: '#F7FCFC' },
 } as const
 
 export function QrCode({ value, size = 200 }: { value: string; size?: number }) {
@@ -37,7 +36,7 @@ export function QrCode({ value, size = 200 }: { value: string; size?: number }) 
   if (!dataUrl) {
     return (
       <div
-        className="animate-pulse bg-surface"
+        className="animate-pulse rounded-sm bg-raised"
         style={{ width: size, height: size }}
         aria-hidden="true"
       />
@@ -50,7 +49,7 @@ export function QrCode({ value, size = 200 }: { value: string; size?: number }) 
       width={size}
       height={size}
       alt="QR code"
-      className="rounded-sm border border-border"
+      className="rounded-sm border border-line"
     />
   )
 }

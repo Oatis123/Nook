@@ -14,7 +14,11 @@ import { DropdownMenu, type DropdownMenuItem } from '@/design/components/Dropdow
 import { IconButton } from '@/design/components/IconButton'
 import { RowContextMenu } from '@/design/components/RowContextMenu'
 import { useDeleteTaskList, useTaskLists, useUpdateTaskList } from '@/features/tasks/hooks'
-import { LIST_ICON_COMPONENT, listColorVar } from '@/features/tasks/listStyle'
+import {
+  LIST_ICON_COMPONENT,
+  listCategoryClass,
+  listColorVar,
+} from '@/features/tasks/listStyle'
 import { TaskListEditDialog } from '@/features/tasks/TaskListEditDialog'
 import { DeleteTaskListDialog } from '@/features/tasks/DeleteTaskListDialog'
 import type { TaskList } from '@/lib/types'
@@ -24,12 +28,7 @@ import { QueryState } from '@/design/components/QueryState'
 const DRAG_MIME = 'application/x-nook-task-list'
 
 const fixedNavClass = ({ isActive }: { isActive: boolean }) =>
-  clsx(
-    'ui-nav-item flex items-center gap-2.5 px-2 py-1.5 text-sm transition-colors duration-150',
-    isActive
-      ? 'bg-surface-raised text-text'
-      : 'text-text-muted hover:text-text hover:bg-surface-raised/60',
-  )
+  clsx('nav-item ui-nav-item flex items-center gap-2.5 text-sm', isActive && 'on')
 
 export function TaskListSidebar() {
   const taskListsQuery = useTaskLists()
@@ -84,7 +83,7 @@ export function TaskListSidebar() {
       </nav>
 
       <div className="mb-1 flex items-center justify-between px-1">
-        <span className="text-xs font-medium lowercase text-text-muted">Lists</span>
+        <span className="font-mono text-xs font-medium text-muted">Lists</span>
         <IconButton label="New list" onClick={() => setCreating(true)}>
           <Plus size={14} strokeWidth={1.5} />
         </IconButton>
@@ -92,6 +91,7 @@ export function TaskListSidebar() {
 
       {active.map((list) => {
         const Icon = LIST_ICON_COMPONENT[list.icon]
+        const catClass = listCategoryClass(list.color)
         const items: DropdownMenuItem[] = [
           { label: 'Edit', icon: Pencil, onSelect: () => setEditingList(list) },
           ...(list.is_inbox
@@ -124,8 +124,8 @@ export function TaskListSidebar() {
             onDragLeave={() => setDragOverId((id) => (id === list.id ? null : id))}
             onDrop={(e) => handleDrop(e, list)}
             className={clsx(
-              'ui-nav-item group relative flex items-center gap-2 px-1 py-1 text-sm hover:bg-surface-raised',
-              dragOverId === list.id && 'ring-1 ring-accent',
+              'nav-item ui-nav-item group relative flex items-center gap-2 py-1 pr-1.5 pl-3 text-sm',
+              dragOverId === list.id && 'ring-1 ring-glacier',
             )}
           >
             <NavLink
@@ -133,10 +133,11 @@ export function TaskListSidebar() {
               className={({ isActive }) =>
                 clsx(
                   'row-link flex flex-1 items-center gap-2 truncate',
-                  isActive ? 'text-text' : 'text-text-muted',
+                  isActive ? 'text-text' : 'text-muted',
                 )
               }
             >
+              <span className={clsx('cat', catClass)} aria-hidden="true" />
               <Icon size={14} strokeWidth={1.5} style={{ color: listColorVar(list.color) }} />
               <span className="truncate">{list.name}</span>
             </NavLink>

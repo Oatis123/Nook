@@ -1,10 +1,9 @@
-import { Monitor, Moon, Sparkles, Sun } from '@/design/icons'
+import { Monitor, Moon, Sun } from '@/design/icons'
 import { type ThemePreference, transitionOriginFromEvent, useThemeStore } from '@/lib/theme'
 
 const OPTIONS: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'cyber', label: 'Cyber (dark only)', icon: Sparkles },
+  { value: 'carbon', label: 'Carbon', icon: Moon },
+  { value: 'field', label: 'Field', icon: Sun },
   { value: 'system', label: 'System', icon: Monitor },
 ]
 
@@ -13,7 +12,7 @@ export function ThemeToggle() {
   const setPreference = useThemeStore((s) => s.setPreference)
 
   return (
-    <div role="radiogroup" aria-label="Theme" className="ui-fluid-segments [--segment-count:4]">
+    <div role="radiogroup" aria-label="Theme" className="ui-fluid-segments [--segment-count:3]">
       {OPTIONS.map(({ value, label, icon: Icon }) => (
         <button
           key={value}

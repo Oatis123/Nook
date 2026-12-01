@@ -114,12 +114,12 @@ export function AppShell() {
           'ui-sidebar fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-border bg-surface',
           'md:relative md:inset-auto',
           sidebarOpen
-            ? 'translate-x-0 md:m-4 md:border'
+            ? 'translate-x-0 md:m-3 md:rounded-md md:border'
             : '-translate-x-full md:w-0 md:translate-x-0 md:overflow-hidden md:border-r-0',
         )}
       >
-        <div className="flex items-center justify-between px-3 py-3">
-          <span className="ui-wordmark font-serif text-base">{APP_NAME}</span>
+        <div className="flex items-center justify-between px-3.5 py-3">
+          <span className="px text-base lowercase text-text">{APP_NAME.toLowerCase()}</span>
           <IconButton label="Collapse sidebar" onClick={toggleSidebar} className="max-md:hidden">
             <PanelLeft size={16} strokeWidth={1.5} />
           </IconButton>
@@ -157,7 +157,7 @@ export function AppShell() {
           )}
         </div>
 
-        <nav className="shrink-0 border-t border-border px-2 py-2">
+        <nav aria-label="Workspace" className="shrink-0 border-t border-border px-2 py-2">
           <ul className="flex flex-col gap-0.5">
             {items.map(({ to, label, icon: Icon }) => (
               <li key={to}>
@@ -165,10 +165,8 @@ export function AppShell() {
                   to={to}
                   className={({ isActive }) =>
                     clsx(
-                      'ui-nav-item flex items-center gap-2.5 px-2.5 py-1.5 text-sm transition-colors duration-150',
-                      isActive
-                        ? 'bg-surface-raised text-text'
-                        : 'text-text-muted hover:text-text hover:bg-surface-raised/60',
+                      'nav-item ui-nav-item flex items-center gap-2.5 text-sm',
+                      isActive && 'on',
                     )
                   }
                 >
@@ -186,10 +184,10 @@ export function AppShell() {
               trigger={
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-sm text-text hover:bg-surface-raised"
+                  className="flex w-full items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-sm text-text transition-colors duration-150 hover:bg-raised"
                 >
-                  <span className="truncate">{user.username}</span>
-                  <ChevronsUpDown size={14} strokeWidth={1.5} className="text-text-muted" />
+                  <span className="truncate font-medium">{user.username}</span>
+                  <ChevronsUpDown size={14} strokeWidth={1.5} className="text-muted" />
                 </button>
               }
               items={[{ label: 'Log out', onSelect: () => logout.mutate() }]}
@@ -197,7 +195,7 @@ export function AppShell() {
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-border px-3 py-3">
+        <div className="flex items-center justify-between border-t border-border px-3 py-2.5">
           <ThemeToggle />
           <Tooltip label="Command palette (Ctrl/Cmd+K)">
             <IconButton label="Open command palette" onClick={() => setCommandPaletteOpen(true)}>
@@ -208,7 +206,7 @@ export function AppShell() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col" inert={drawerOpen || sheetOpen}>
-        <header className="ui-topbar flex h-12 shrink-0 items-center justify-between border-b border-border px-3">
+        <header className="ui-topbar flex h-12 shrink-0 items-center justify-between border-b border-border px-4">
           <IconButton
             label="Open menu"
             onClick={toggleSidebar}
@@ -216,7 +214,9 @@ export function AppShell() {
           >
             <Menu size={18} strokeWidth={1.5} />
           </IconButton>
-          <span className="ui-wordmark font-serif text-sm md:hidden">{APP_NAME}</span>
+          <span className="px text-sm lowercase text-text md:hidden">
+            {APP_NAME.toLowerCase()}
+          </span>
           <span className="hidden flex-1 md:block" />
           <IconButton
             label="Toggle context panel"
@@ -230,15 +230,15 @@ export function AppShell() {
         <ConnectionBanner />
 
         {user?.telegram_blocked && (
-          <div className="flex shrink-0 items-center gap-2.5 border-b border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
+          <div className="flex shrink-0 items-center gap-2.5 border-b border-coral/30 bg-(--coral-wash) px-4 py-2 text-sm text-coral">
             <TriangleAlert size={15} strokeWidth={1.5} className="shrink-0" />
             <span className="flex-1">
-              {APP_NAME} can't send Telegram reminders — you've blocked the bot.
+              {APP_NAME} can&apos;t send Telegram reminders — you&apos;ve blocked the bot.
             </span>
             <button
               type="button"
               onClick={() => navigate('/settings')}
-              className="shrink-0 underline underline-offset-2 hover:opacity-80"
+              className="shrink-0 font-medium underline underline-offset-2 hover:opacity-80"
             >
               Unblock in Telegram
             </button>
@@ -270,13 +270,13 @@ export function AppShell() {
       )}
       <div
         className={clsx(
-          'fixed inset-x-0 bottom-0 z-40 flex max-h-[70vh] flex-col border-t border-border bg-surface',
+          'fixed inset-x-0 bottom-0 z-40 flex max-h-[70vh] flex-col rounded-t-md border-t border-border bg-surface',
           'transition-transform duration-(--motion-overlay) ease-(--ease-standard) md:hidden',
           rightPanelOpen ? 'translate-y-0' : 'translate-y-full',
         )}
       >
         <div className="flex justify-center pt-2">
-          <div className="h-1 w-10 bg-border" />
+          <div className="h-1 w-10 rounded-xs bg-(--line-strong)" />
         </div>
         {/* Only one copy of the panel is ever mounted (its graph/backlink queries aren't
             free), and only while it's actually open. */}
@@ -291,14 +291,14 @@ export function AppShell() {
 function ContextPanelContent({ noteId }: { noteId?: string }) {
   return (
     <>
-      <div className="px-3 py-3">
-        <span className="text-sm text-text-muted">Context</span>
+      <div className="border-b border-border px-3.5 py-3">
+        <span className="font-mono text-xs text-muted">Context</span>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {noteId ? (
           <NoteContextPanel noteId={noteId} />
         ) : (
-          <p className="px-3 text-sm text-text-muted">
+          <p className="px-3.5 py-3 text-sm text-muted">
             Backlinks, linked tasks and the outline will appear here.
           </p>
         )}

@@ -1,7 +1,7 @@
 import { type ButtonHTMLAttributes, forwardRef } from 'react'
 import { clsx } from 'clsx'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type Variant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger'
 type Size = 'sm' | 'md'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -9,20 +9,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: Size
 }
 
-const variantClasses: Record<Variant, string> = {
-  primary: 'bg-(--btn-primary-bg) text-(--btn-primary-text) hover:opacity-90',
-  secondary: 'bg-surface-raised text-text border border-border hover:bg-surface',
-  ghost: 'text-text hover:bg-surface',
-  danger: 'bg-danger text-danger-text hover:opacity-90',
-}
-
-// 44px tall below md (spec §10.8 touch-target minimum), tighter on desktop.
+// Touch targets stay 44px below md; desktop matches v3 TE keycaps (36px md, 30px sm).
 const sizeClasses: Record<Size, string> = {
-  sm: 'h-11 px-3 text-sm gap-1.5 md:h-8',
-  md: 'h-11 px-4 text-sm gap-2',
+  sm: 'min-h-11 px-3 text-xs md:min-h-0 md:h-[30px] md:px-[11px]',
+  md: 'min-h-11 px-4 text-[13.5px] md:min-h-0 md:h-9 md:px-[15px]',
 }
 
-// `ui-button` + data-variant/data-size are the hooks design/skins/*.css restyle per skin.
+// `.ui-button` + data-variant/data-size drive the TE keycap surface and 3px skirt in skins/oatis.css.
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'secondary', size = 'md', className, ...props }, ref) => (
     <button
@@ -30,9 +23,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       data-variant={variant}
       data-size={size}
       className={clsx(
-        'ui-button inline-flex items-center justify-center font-medium',
-        'transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none',
-        variantClasses[variant],
+        'ui-button inline-flex items-center justify-center',
+        'disabled:opacity-50 disabled:pointer-events-none',
         sizeClasses[size],
         className,
       )}

@@ -29,8 +29,7 @@ import { describeRrule } from '@/features/tasks/recurrenceLabel'
 import type { RecurrenceInput, Task, TaskDetail, TaskPriority } from '@/lib/types'
 import { confirmAction } from '@/lib/confirm'
 
-const selectClass =
-  'h-8 border border-border bg-surface-raised px-2 text-sm outline-none focus-visible:border-accent'
+const selectClass = 'h-8 rounded-sm border px-2 text-sm outline-none'
 
 function SubtaskRow({ subtask }: { subtask: Task }) {
   const completeTask = useCompleteTask()
@@ -39,7 +38,7 @@ function SubtaskRow({ subtask }: { subtask: Task }) {
   const done = subtask.status === 'done'
 
   return (
-    <div className="group flex items-center gap-2 px-1.5 py-1 hover:bg-surface">
+    <div className="group flex items-center gap-2 rounded-sm px-2 py-1 transition-colors duration-150 hover:bg-raised/60">
       <button
         type="button"
         onClick={() =>
@@ -49,19 +48,14 @@ function SubtaskRow({ subtask }: { subtask: Task }) {
         data-checked={done || undefined}
         className="ui-check relative h-3.5 w-3.5 shrink-0 border transition-colors duration-150"
       />
-      <span
-        className={clsx(
-          'flex-1 truncate text-sm',
-          done ? 'text-text-muted line-through' : 'text-text',
-        )}
-      >
+      <span className={clsx('flex-1 truncate text-sm', done ? 'done' : 'text-text')}>
         {subtask.title}
       </span>
       <button
         type="button"
         onClick={() => deleteTask.mutate(subtask.id)}
         aria-label={`Delete ${subtask.title}`}
-        className="shrink-0 text-text-muted reveal-on-hover hover:text-danger"
+        className="shrink-0 text-muted reveal-on-hover hover:text-coral"
       >
         <Trash2 size={13} strokeWidth={1.5} />
       </button>
@@ -86,27 +80,27 @@ function LinkedNotesSection({ task }: { task: TaskDetail }) {
 
   return (
     <div>
-      <h3 className="mb-2 text-xs font-medium lowercase text-text-muted">Linked notes</h3>
+      <h3 className="mb-2 font-mono text-xs font-medium text-muted">Linked notes</h3>
       {task.linked_notes.length > 0 && (
         <div className="mb-1.5 flex flex-col gap-0.5">
           {task.linked_notes.map((note) => (
             <div
               key={note.id}
-              className="group flex items-center gap-2 px-1.5 py-1 hover:bg-surface"
+              className="group flex items-center gap-2 rounded-sm px-2 py-1 transition-colors duration-150 hover:bg-raised/60"
             >
               <button
                 type="button"
                 onClick={() => navigate(`/notes/${note.id}`)}
                 className="flex flex-1 items-center gap-1.5 truncate text-left text-sm text-text"
               >
-                <FileText size={13} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+                <FileText size={13} strokeWidth={1.5} className="shrink-0 text-muted" />
                 <span className="truncate">{note.title}</span>
               </button>
               <button
                 type="button"
                 onClick={() => unlinkNote.mutate(note.id)}
                 aria-label={`Unlink ${note.title}`}
-                className="shrink-0 text-text-muted reveal-on-hover hover:text-danger"
+                className="shrink-0 text-muted reveal-on-hover hover:text-coral"
               >
                 <X size={13} strokeWidth={1.5} />
               </button>
@@ -124,10 +118,10 @@ function LinkedNotesSection({ task }: { task: TaskDetail }) {
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           placeholder="Link a note…"
-          className="w-full border border-border bg-surface px-2.5 py-1.5 text-sm text-text outline-none placeholder:text-text-muted focus-visible:border-accent"
+          className="h-[34px] w-full rounded-sm border px-2.5 text-sm outline-none placeholder:text-muted"
         />
         {open && results.length > 0 && (
-          <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border border-border bg-surface-raised py-1">
+          <ul className="glass ui-menu absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-md border border-line-strong p-1">
             {results.map((note) => (
               <li key={note.id}>
                 <button
@@ -138,9 +132,9 @@ function LinkedNotesSection({ task }: { task: TaskDetail }) {
                     setQuery('')
                     setOpen(false)
                   }}
-                  className="flex w-full items-center gap-1.5 px-2.5 py-1.5 text-left text-sm text-text hover:bg-surface"
+                  className="ui-menu-item flex w-full items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-left text-sm text-text hover:bg-(--glacier-wash)"
                 >
-                  <FileText size={13} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+                  <FileText size={13} strokeWidth={1.5} className="shrink-0 text-muted" />
                   <span className="truncate">{note.title}</span>
                 </button>
               </li>
@@ -221,6 +215,8 @@ export function TaskDetailDialog({
     }
   }
 
+  const subtasksDone = task.subtasks.filter((s) => s.status === 'done').length
+
   return (
     <Dialog open={taskId !== null} onOpenChange={handleOpenChange} title="Task">
       <div className="flex flex-col gap-4">
@@ -239,8 +235,8 @@ export function TaskDetailDialog({
             aria-label="Task title"
             maxLength={500}
             className={clsx(
-              'w-full bg-transparent text-base outline-none',
-              task.status === 'done' ? 'text-text-muted line-through' : 'text-text',
+              'w-full bg-transparent text-base font-medium outline-none',
+              task.status === 'done' ? 'done' : 'text-text',
             )}
           />
         </div>
@@ -252,7 +248,7 @@ export function TaskDetailDialog({
           aria-label="Description"
           placeholder="Description (markdown)"
           rows={3}
-          className="w-full resize-none border border-border bg-surface px-3 py-2 text-sm text-text outline-none placeholder:text-text-muted focus-visible:border-accent"
+          className="w-full resize-none rounded-sm border px-3 py-2 text-sm outline-none placeholder:text-muted"
         />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -321,10 +317,10 @@ export function TaskDetailDialog({
                 type="button"
                 onClick={() => setRecurrenceOpen(true)}
                 className={clsx(
-                  'flex h-8 items-center gap-1.5 border px-2 text-sm transition-colors duration-150',
+                  'flex h-8 items-center gap-1.5 rounded-sm border px-2.5 text-sm transition-colors duration-150',
                   task.is_recurring
-                    ? 'border-accent text-accent'
-                    : 'border-border text-text-muted hover:text-text',
+                    ? 'border-glacier bg-(--glacier-wash) text-glacier'
+                    : 'border-line text-muted hover:border-(--line-strong) hover:text-text',
                 )}
               >
                 <Repeat size={13} strokeWidth={1.5} />
@@ -338,7 +334,7 @@ export function TaskDetailDialog({
               <button
                 type="button"
                 onClick={() => skipTask.mutate(task.id)}
-                className="flex h-8 items-center gap-1.5 border border-border px-2 text-sm text-text-muted hover:text-text"
+                className="flex h-8 items-center gap-1.5 rounded-sm border border-line px-2.5 text-sm text-muted transition-colors duration-150 hover:border-(--line-strong) hover:text-text"
               >
                 <SkipForward size={13} strokeWidth={1.5} />
                 Skip
@@ -369,7 +365,23 @@ export function TaskDetailDialog({
 
         {!task.parent_id && (
           <div>
-            <h3 className="mb-2 text-xs font-medium lowercase text-text-muted">Subtasks</h3>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="font-mono text-xs font-medium text-muted">Subtasks</h3>
+              {task.subtasks.length > 0 && (
+                <span className="font-mono text-xs tabular-nums text-muted">
+                  {subtasksDone}/{task.subtasks.length}
+                </span>
+              )}
+            </div>
+            {task.subtasks.length > 0 && (
+              <div className="progress mb-2.5">
+                <i
+                  style={{
+                    width: `${Math.round((subtasksDone / task.subtasks.length) * 100)}%`,
+                  }}
+                />
+              </div>
+            )}
             <div className="flex flex-col gap-0.5">
               {task.subtasks.map((subtask) => (
                 <SubtaskRow key={subtask.id} subtask={subtask} />
@@ -398,7 +410,7 @@ export function TaskDetailDialog({
                 onOpenChange(false)
               }
             }}
-            className="flex items-center gap-1.5 text-sm text-text-muted hover:text-danger"
+            className="flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm text-muted transition-colors duration-150 hover:bg-(--coral-wash) hover:text-coral"
           >
             <Trash2 size={14} strokeWidth={1.5} />
             Delete task

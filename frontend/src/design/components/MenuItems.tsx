@@ -13,7 +13,7 @@ export interface MenuAction {
 }
 
 export const menuClass =
-  'ui-menu ui-glass z-50 max-h-[var(--radix-dropdown-menu-content-available-height,var(--radix-context-menu-content-available-height,75dvh))] min-w-40 overflow-y-auto border border-border bg-surface-raised p-1 animate-fade-in'
+  'ui-menu ui-glass z-50 max-h-[var(--radix-dropdown-menu-content-available-height,var(--radix-context-menu-content-available-height,75dvh))] min-w-40 overflow-y-auto rounded-md border border-line-strong bg-surface p-1 animate-fade-in'
 
 export function MenuItems({
   as: Item,

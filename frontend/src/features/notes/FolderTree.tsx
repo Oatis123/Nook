@@ -228,8 +228,8 @@ function LoadedFolderTree({ folders, notes }: { folders: Folder[]; notes: NoteSu
     <MoveContext.Provider value={setMoving}>
       <div
         className={clsx(
-          'flex flex-col gap-0.5 rounded-(--oatis-radius-sm) px-2 transition-colors',
-          rootDragOver && 'bg-surface-raised/50 ring-1 ring-accent',
+          'flex flex-col gap-0.5 rounded-sm px-2 transition-colors',
+          rootDragOver && 'bg-raised/60 ring-1 ring-accent',
         )}
         onDragOver={(e) => {
           e.preventDefault()
@@ -246,7 +246,7 @@ function LoadedFolderTree({ folders, notes }: { folders: Folder[]; notes: NoteSu
         onDrop={(e) => handleDrop(e, null)}
       >
         <div className="mb-1 flex items-center justify-between px-1">
-          <span className="text-xs font-medium lowercase text-text-muted">Notes</span>
+          <span className="text-xs font-medium text-muted">Notes</span>
           <div className="flex gap-0.5">
             <IconButton
               label="New folder"
@@ -323,7 +323,7 @@ function LoadedFolderTree({ folders, notes }: { folders: Folder[]; notes: NoteSu
         ))}
 
         {!ideasNote && tree.roots.length === 0 && tree.rootNotes.length === 0 && (
-          <p className="px-1 py-2 text-sm text-text-muted">No notes yet.</p>
+          <p className="px-1 py-2 text-sm text-muted">No notes yet.</p>
         )}
       </div>
       <MoveDialog
@@ -384,13 +384,13 @@ function MoveDialog({
           setTarget('')
         }}
       >
-        <label className="flex flex-col gap-1.5 text-sm text-text-muted">
+        <label className="flex flex-col gap-1.5 text-sm text-muted">
           Destination
           <select
             data-autofocus
             value={target}
             onChange={(e) => setTarget(e.target.value)}
-            className="h-10 border border-border bg-surface-raised px-2 text-sm text-text outline-none focus-visible:border-accent"
+            className="h-9.5 rounded-sm border border-line bg-raised px-2.5 text-sm text-text outline-none transition-colors hover:border-line-strong focus-visible:border-glacier"
           >
             <option value="">Top level</option>
             {options.map((option) => (
@@ -544,8 +544,8 @@ const FolderRow = memo(function FolderRow({
           onDropOn(e, node.folder.id)
         }}
         className={clsx(
-          'ui-nav-item group relative flex items-center gap-1 px-1 py-1 text-sm text-text hover:bg-surface-raised',
-          dragOver && 'bg-surface-raised ring-1 ring-accent',
+          'ui-nav-item group relative flex items-center gap-1 rounded-sm px-1 py-1 text-sm text-text hover:bg-raised',
+          dragOver && 'bg-raised ring-1 ring-accent',
         )}
         style={{ paddingLeft: depth * 14 + 4 }}
       >
@@ -561,10 +561,10 @@ const FolderRow = memo(function FolderRow({
           <ChevronRight
             size={14}
             strokeWidth={1.5}
-            className={clsx('text-text-muted transition-transform', isOpen && 'rotate-90')}
+            className={clsx('text-muted transition-transform', isOpen && 'rotate-90')}
           />
         </button>
-        <FolderIcon size={14} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+        <FolderIcon size={14} strokeWidth={1.5} className="shrink-0 text-muted" />
         {isRenaming ? (
           <form onSubmit={submitRename} className="flex-1">
             <input
@@ -572,7 +572,7 @@ const FolderRow = memo(function FolderRow({
               autoFocus
               defaultValue={node.folder.name}
               onBlur={() => setRenaming(null)}
-              className="w-full border border-accent bg-surface-raised px-1 text-sm outline-none"
+              className="w-full rounded-[var(--r-xs)] border border-glacier bg-raised px-1.5 text-sm text-text outline-none"
             />
           </form>
         ) : (
@@ -701,8 +701,8 @@ const NoteRow = memo(function NoteRow({
       onFocus={() => prefetchNote(note.id)}
       data-active={active || undefined}
       className={clsx(
-        'ui-nav-item group relative flex items-center gap-1 px-1 py-1 text-sm hover:bg-surface-raised',
-        active ? 'bg-surface-raised text-text' : 'text-text-muted',
+        'ui-nav-item group relative flex items-center gap-1 rounded-sm px-1 py-1 text-sm hover:bg-raised',
+        active ? 'bg-raised font-semibold text-text' : 'text-muted',
       )}
       style={{ paddingLeft: depth * 14 + 22 }}
     >
@@ -742,8 +742,8 @@ function DailyNoteRow({ activeNoteId }: { activeNoteId: string | undefined }) {
     <div
       data-active={active || undefined}
       className={clsx(
-        'ui-nav-item group relative flex items-center gap-1 px-1 py-1 text-sm hover:bg-surface-raised',
-        active ? 'bg-surface-raised text-text' : 'text-text-muted',
+        'ui-nav-item group relative flex items-center gap-1 rounded-sm px-1 py-1 text-sm hover:bg-raised',
+        active ? 'bg-raised font-semibold text-text' : 'text-muted',
       )}
       style={{ paddingLeft: 22 }}
     >
@@ -801,8 +801,8 @@ function IdeasNoteRow({
       onFocus={() => prefetchNote(note.id)}
       data-active={active || undefined}
       className={clsx(
-        'ui-nav-item group relative flex items-center gap-1 px-1 py-1 text-sm hover:bg-surface-raised',
-        active ? 'bg-surface-raised text-text' : 'text-text-muted',
+        'ui-nav-item group relative flex items-center gap-1 rounded-sm px-1 py-1 text-sm hover:bg-raised',
+        active ? 'bg-raised font-semibold text-text' : 'text-muted',
       )}
       style={{ paddingLeft: 22 }}
     >
@@ -846,7 +846,7 @@ function NoteRenameForm({ note, onDone }: { note: NoteSummary; onDone: () => voi
         autoFocus
         defaultValue={note.title}
         onBlur={onDone}
-        className="w-full border border-accent bg-surface-raised px-1 text-sm text-text outline-none"
+        className="w-full rounded-[var(--r-xs)] border border-glacier bg-raised px-1.5 text-sm text-text outline-none"
       />
     </form>
   )

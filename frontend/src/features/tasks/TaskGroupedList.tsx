@@ -12,17 +12,17 @@ export function TaskGroupedList({
   emptyMessage: string
 }) {
   if (groups.length === 0) {
-    return <p className="px-2 py-6 text-center text-sm text-text-muted">{emptyMessage}</p>
+    return <p className="px-2 py-6 text-center text-sm text-muted">{emptyMessage}</p>
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       {groups.map((group) => (
         <div key={group.key ?? (group.label || 'ungrouped')}>
           {group.label && (
-            <h3 className="mb-2 px-2 text-xs font-medium text-text-muted">{group.label}</h3>
+            <h3 className="mb-2 px-1 font-mono text-xs font-medium text-muted">{group.label}</h3>
           )}
-          <div className="flex flex-col gap-0.5 rounded-md bg-surface p-1">
+          <div className="panel flex flex-col gap-0.5 p-1.5">
             {group.tasks.map((task) => (
               <TaskRow key={task.id} task={task} onOpen={onOpenTask} />
             ))}

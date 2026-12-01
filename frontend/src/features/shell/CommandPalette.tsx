@@ -183,15 +183,14 @@ export function CommandPalette() {
         <RadixDialog.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-(--overlay) animate-fade-in" />
         <RadixDialog.Content
           className={[
-            'ui-palette ui-glass fixed left-1/2 top-[20vh] z-50 w-[90vw] max-w-lg -translate-x-1/2',
-            'border border-border bg-surface-raised',
-            'animate-fade-in',
+            'ui-palette glass ui-glass fixed left-1/2 top-[20vh] z-50 w-[90vw] max-w-lg -translate-x-1/2',
+            'overflow-hidden rounded-md border border-line-strong animate-fade-in',
           ].join(' ')}
           onKeyDown={handleKeyDown}
         >
           <RadixDialog.Title className="sr-only">Command palette</RadixDialog.Title>
-          <div className="flex items-center gap-2.5 border-b border-border px-4 py-3 focus-within:border-accent">
-            <Search size={16} strokeWidth={1.5} className="text-text-muted" />
+          <div className="flex items-center gap-2.5 border-b border-border px-4 py-3 transition-colors duration-150 focus-within:border-glacier">
+            <Search size={16} strokeWidth={1.5} className="text-muted" />
             <input
               autoFocus
               role="combobox"
@@ -204,17 +203,20 @@ export function CommandPalette() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search notes, tasks, commands…"
-              className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
+              className="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted"
             />
+            <kbd className="hidden rounded-xs border border-border bg-raised px-1.5 py-0.5 font-mono text-[11px] text-muted sm:inline-block">
+              esc
+            </kbd>
           </div>
           <ul
             id="palette-results"
             role="listbox"
             aria-label="Results"
-            className="max-h-80 overflow-y-auto py-1.5"
+            className="max-h-80 overflow-y-auto p-1.5"
           >
             {results.length === 0 && (
-              <li className="px-4 py-6 text-center text-sm text-text-muted">No matches</li>
+              <li className="px-4 py-6 text-center text-sm text-muted">No matches</li>
             )}
             {results.map((entry, i) => (
               <li
@@ -231,14 +233,20 @@ export function CommandPalette() {
                   onClick={entry.onSelect}
                   onMouseEnter={() => setActiveIndex(i)}
                   className={[
-                    'ui-palette-item flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm transition-colors duration-100',
-                    i === activeIndex ? 'bg-accent/15 text-text' : 'text-text hover:bg-surface',
+                    'ui-palette-item flex w-full items-center gap-2.5 rounded-sm px-3 py-2 text-left text-sm transition-colors duration-150',
+                    i === activeIndex
+                      ? 'bg-(--glacier-wash) font-medium text-text shadow-[inset_2.5px_0_0_var(--glacier)]'
+                      : 'text-text hover:bg-raised/70',
                   ].join(' ')}
                 >
-                  <entry.icon size={15} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+                  <entry.icon
+                    size={15}
+                    strokeWidth={1.5}
+                    className={i === activeIndex ? 'shrink-0 text-glacier' : 'shrink-0 text-muted'}
+                  />
                   <span className="min-w-0 flex-1 truncate">{entry.label}</span>
                   {entry.hint && (
-                    <span className="shrink-0 text-xs text-text-muted">{entry.hint}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-muted">{entry.hint}</span>
                   )}
                 </button>
               </li>

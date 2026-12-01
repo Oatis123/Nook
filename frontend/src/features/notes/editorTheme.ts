@@ -2,8 +2,8 @@ import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
 import { EditorView } from '@codemirror/view'
 import { tags } from '@lezer/highlight'
 
-// Uses the app's CSS variables directly so it tracks the active theme without needing
-// CodeMirror's own light/dark flag.
+// Uses the app's v3 CSS variables directly so it tracks Carbon & Field without
+// needing CodeMirror's own light/dark flag.
 export const editorTheme = EditorView.theme({
   '&': {
     backgroundColor: 'var(--bg)',
@@ -12,9 +12,9 @@ export const editorTheme = EditorView.theme({
     fontSize: '15px',
   },
   '.cm-content': {
-    fontFamily: 'var(--font-mono)',
+    fontFamily: 'var(--font-code)',
     padding: '1rem 1.25rem',
-    caretColor: 'var(--accent)',
+    caretColor: 'var(--glacier)',
     maxWidth: '72ch',
     // Centered like the rendered note, so the text stays in place when switching modes.
     margin: '0 auto',
@@ -29,44 +29,44 @@ export const editorTheme = EditorView.theme({
     display: 'none',
   },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': {
-    backgroundColor: 'color-mix(in srgb, var(--accent) 25%, transparent)',
+    backgroundColor: 'var(--glacier-wash)',
   },
   '.cm-cursor': {
-    borderLeftColor: 'var(--accent)',
+    borderLeftColor: 'var(--glacier)',
   },
   '.cm-placeholder': {
-    color: 'var(--text-muted)',
+    color: 'var(--muted)',
   },
-  // The [[link]] and #tag suggestions. CodeMirror's own tooltip is a light grey plate
-  // that kept the editor's (light, in dark mode) text color: white on near-white.
+  // The [[link]] and #tag suggestions. Styled as a v3 hardware popover (.pop).
   '.cm-tooltip': {
-    backgroundColor: 'var(--surface-raised)',
+    backgroundColor: 'var(--surface)',
     color: 'var(--text)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--oatis-radius-md)',
-    boxShadow: 'var(--shadow-popover)',
+    border: '1px solid var(--line-strong)',
+    borderRadius: 'var(--r-md)',
+    boxShadow: 'var(--shadow-pop)',
   },
   '.cm-tooltip.cm-tooltip-autocomplete > ul': {
     fontFamily: 'var(--font-ui)',
     fontSize: 'var(--text-sm)',
     maxHeight: '16rem',
-    padding: '2px 0',
+    padding: '4px',
   },
   '.cm-tooltip.cm-tooltip-autocomplete > ul > li': {
-    padding: '4px 10px',
+    padding: '5px 10px',
     lineHeight: '1.5',
+    borderRadius: 'var(--r-sm)',
   },
-  // Suggestions share the selection colors used in menus and the palette.
+  // Suggestions share the glacier selection wash used in menus and the palette.
   '.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected]': {
-    backgroundColor: 'var(--accent-wash)',
-    color: 'var(--accent)',
+    backgroundColor: 'var(--glacier-wash)',
+    color: 'var(--glacier)',
   },
   '.cm-completionMatchedText': {
     textDecoration: 'none',
     fontWeight: '600',
   },
   '.cm-completionDetail': {
-    color: 'var(--text-muted)',
+    color: 'var(--muted)',
     fontStyle: 'normal',
     marginLeft: '0.75em',
   },
@@ -75,21 +75,26 @@ export const editorTheme = EditorView.theme({
   },
 })
 
-/** Markdown syntax colors from the app's own tokens, so they follow light/dark mode and
- * the skin. CodeMirror's default highlight style is designed for light backgrounds
- * (links and code-block languages were ~1.4:1 on the dark theme). */
+/** Markdown and fenced-code syntax colors mapped to oatis-style v3 code inks so they
+ * follow Carbon & Field automatically. */
 export const editorHighlighting = syntaxHighlighting(
   HighlightStyle.define([
-    { tag: tags.heading, fontWeight: '600', color: 'var(--text)' },
+    { tag: tags.heading, fontWeight: '700', color: 'var(--text)' },
     { tag: [tags.strong], fontWeight: '600' },
     { tag: [tags.emphasis], fontStyle: 'italic' },
     { tag: [tags.strikethrough], textDecoration: 'line-through' },
-    { tag: [tags.link, tags.url], color: 'var(--accent)' },
-    { tag: [tags.monospace, tags.labelName], color: 'var(--accent)' },
-    { tag: [tags.quote], color: 'var(--text-muted)', fontStyle: 'italic' },
+    { tag: [tags.link, tags.url], color: 'var(--glacier)' },
+    { tag: [tags.monospace, tags.labelName], color: 'var(--code-bi)' },
+    { tag: [tags.quote, tags.comment], color: 'var(--muted)', fontStyle: 'italic' },
+    { tag: tags.keyword, color: 'var(--code-kw)' },
+    { tag: tags.string, color: 'var(--code-str)' },
+    { tag: [tags.number, tags.bool, tags.atom], color: 'var(--code-num)' },
+    { tag: tags.function(tags.variableName), color: 'var(--code-fn)' },
+    { tag: [tags.typeName, tags.className], color: 'var(--code-type)' },
+    { tag: tags.propertyName, color: 'var(--code-prop)' },
     {
       tag: [tags.processingInstruction, tags.meta, tags.contentSeparator, tags.list],
-      color: 'var(--text-muted)',
+      color: 'var(--muted)',
     },
   ]),
 )

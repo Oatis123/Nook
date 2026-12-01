@@ -8,7 +8,7 @@ import { GraphCanvas, type ColorBy } from '@/features/graph/GraphCanvas'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 
 const selectClass =
-  'h-8 border border-border bg-surface-raised px-2 text-sm outline-none focus-visible:border-accent'
+  'h-8 rounded-sm border border-line bg-raised px-2.5 text-sm text-text outline-none transition-colors hover:border-line-strong focus-visible:border-glacier'
 
 export default function GraphPage() {
   useDocumentTitle('Graph')
@@ -30,8 +30,10 @@ export default function GraphPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-wrap items-center gap-4 border-b border-border px-6 py-3">
-        <h1 className="font-serif text-lg text-text">Graph</h1>
+      <div className="flex flex-wrap items-center gap-4 border-b border-line px-6 py-3">
+        <h1 className="h3 text-text">
+          Note <span className="hl-coral">graph</span>
+        </h1>
 
         <select
           value={folderId}
@@ -61,7 +63,7 @@ export default function GraphPage() {
           ))}
         </select>
 
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <Switch
             checked={hideOrphans}
             onCheckedChange={setHideOrphans}
@@ -70,7 +72,7 @@ export default function GraphPage() {
           Hide orphans
         </label>
 
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <Switch
             checked={showDangling}
             onCheckedChange={setShowDangling}
@@ -79,7 +81,7 @@ export default function GraphPage() {
           Show dangling
         </label>
 
-        <div className="ui-segmented inline-flex gap-0.5 text-sm">
+        <div className="ui-segmented" role="group" aria-label="Color nodes by">
           {(['folder', 'tag'] as const).map((mode) => (
             <button
               key={mode}
@@ -87,23 +89,25 @@ export default function GraphPage() {
               onClick={() => setColorBy(mode)}
               aria-pressed={colorBy === mode}
               data-active={colorBy === mode}
-              className="ui-segment px-2.5 py-1 capitalize text-text-muted hover:text-text"
+              className="ui-segment px-2.5 py-1.5"
             >
-              {mode}
+              {mode === 'folder' ? 'Folder' : 'Tag'}
             </button>
           ))}
         </div>
       </div>
 
-      <div ref={containerRef} className="min-h-0 flex-1">
-        {graphQuery.data &&
-          (graphQuery.data.nodes.length === 0 ? (
-            <EmptyState title="No notes to graph yet" />
-          ) : (
-            size.height > 0 && (
-              <GraphCanvas data={graphQuery.data} colorBy={colorBy} height={size.height} />
-            )
-          ))}
+      <div className="min-h-0 flex-1 p-4">
+        <div ref={containerRef} className="h-full w-full">
+          {graphQuery.data &&
+            (graphQuery.data.nodes.length === 0 ? (
+              <EmptyState title="No notes to graph yet" />
+            ) : (
+              size.height > 0 && (
+                <GraphCanvas data={graphQuery.data} colorBy={colorBy} height={size.height} />
+              )
+            ))}
+        </div>
       </div>
     </div>
   )

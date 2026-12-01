@@ -1,58 +1,235 @@
-/* Oatis v2.1 palette and category inks from oatis-style/assets/tokens.json.
-   System mode resolves light-dark() against the OS color scheme. */
+/* oatis-style v3.0 · Carbon & Field tokens (from oatis-style/assets/tokens.json)
+   Carbon (#0B0B0C / #141416) is the default; [data-theme="field"] (or legacy "light")
+   switches to the daylight Field palette (#E2EFEF / #F0F7F7). */
+
 :root {
-  color-scheme: light dark;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-prose: 'Literata', Georgia, serif;
+  --font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Silkscreen', 'JetBrains Mono', monospace;
+  --font-pixel: var(--font-display);
+  --font-display-weight: 700;
+  --font-display-tracking: -0.025em;
+  --font-size-body: 15px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+
+  /* Tight industrial radii (3 / 6 / 10 / 14px) */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --oatis-radius-sm: var(--r-sm);
+  --oatis-radius-md: var(--r-md);
+  --oatis-radius-lg: var(--r-lg);
+  --oatis-radius-xl: var(--r-lg);
+  --radius-button: var(--r-sm);
+  --radius-check: var(--r-xs);
+
+  /* Smooth 60fps physical timing */
+  --fast: 150ms;
+  --mid: 280ms;
+  --slow: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.32, 1.28, 0.64, 1);
+
+  --motion-fast: var(--fast);
+  --motion-base: var(--mid);
+  --motion-press: var(--fast);
+  --motion-press-in: 90ms;
+  --motion-segment: var(--mid);
+  --motion-overlay: var(--mid);
+  --ease-standard: var(--ease);
+  --oatis-ease-spring: var(--ease);
+  --oatis-ease-overlay: var(--ease);
+
+  --mask-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
+
+:root,
+:root[data-theme='carbon'],
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --raised: #1e1e22;
+  --key: #212126;
+  --oled: #060607;
+  --oled-line: #232327;
+  --oled-text: #f0f0f2;
+  --oled-muted: #8a8a94;
+  --line: #242428;
+  --line-strong: #36363c;
+  --key-shadow: #070709;
+  --dim: #52525a;
+  --muted: #8d8d96;
+  --text: #f2f2f4;
+  --prose: #cfcfd6;
+
+  --glacier: #6ad2c6;
+  --coral: #f26457;
+  --coral-hover: #ff786b;
+  --coral-skirt: #9e332a;
+  --ochre: #f0bc58;
+  --sky: #72b4f5;
+  --on-accent: #0b0b0c;
+  --on-coral: #fffdfb;
+  --glacier-wash: #132625;
+  --coral-wash: #2d1716;
+
+  --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.56);
+  --glass-tint: rgba(18, 18, 20, 0.64);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-filter: blur(14px) saturate(160%);
+  --overlay: rgb(6 6 7 / 0.72);
+
+  /* Syntax highlighting code inks */
+  --code-kw: #c99be8;
+  --code-fn: #72b4f5;
+  --code-type: #f0bc58;
+  --code-str: #8cd19d;
+  --code-num: #f29d6b;
+  --code-prop: #f28b82;
+  --code-bi: #6ad2c6;
+
+  /* Five category inks */
+  --ink-bi: #6ad2c6;
+  --ink-bi-tint: #132625;
+  --ink-bi-mid: #3c7a73;
+  --ink-fn: #72b4f5;
+  --ink-fn-tint: #142230;
+  --ink-fn-mid: #446b92;
+  --ink-type: #f0bc58;
+  --ink-type-tint: #2b2212;
+  --ink-type-mid: #8a6d35;
+  --ink-prop: #f26457;
+  --ink-prop-tint: #2d1716;
+  --ink-prop-mid: #8c3e37;
+  --ink-kw: #c99be8;
+  --ink-kw-tint: #251b2e;
+  --ink-kw-mid: #735887;
+
+  /* Chart inks */
+  --chart-bi: #6ad2c6;
+  --chart-bi-mid: #356b65;
+  --chart-fn: #72b4f5;
+  --chart-fn-mid: #3c6082;
+  --chart-type: #e5b457;
+  --chart-type-mid: #785e2f;
+  --chart-prop: #f26457;
+  --chart-prop-mid: #7d3731;
+  --chart-kw: #bd93d9;
+  --chart-kw-mid: #634c73;
+}
+
+:root[data-theme='field'],
 :root[data-theme='light'] {
   color-scheme: light;
-}
-:root:is([data-theme='dark'], [data-theme='cyber']) {
-  color-scheme: dark;
+
+  --bg: #e2efef;
+  --surface: #f0f7f7;
+  --raised: #d5e7e7;
+  --key: #f7fcfc;
+  --oled: #0e1c20;
+  --oled-line: #1e3840;
+  --oled-text: #e8f5f3;
+  --oled-muted: #7ca2a9;
+  --line: #c0d8d8;
+  --line-strong: #9bbdbd;
+  --key-shadow: #a9c7c7;
+  --dim: #88a5aa;
+  --muted: #537177;
+  --text: #122328;
+  --prose: #21373d;
+
+  --glacier: #27998c;
+  --coral: #e3574b;
+  --coral-hover: #cf463a;
+  --coral-skirt: #9e332a;
+  --ochre: #d99b2e;
+  --sky: #468cd4;
+  --on-accent: #f8fcfb;
+  --on-coral: #fffdfb;
+  --glacier-wash: #cce5e2;
+  --coral-wash: #f4d9d6;
+
+  --shadow-pop: 0 16px 40px rgba(17, 35, 40, 0.15);
+  --glass-tint: rgba(240, 247, 247, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-filter: blur(14px) saturate(160%);
+  --overlay: rgb(14 28 32 / 0.36);
+
+  /* Syntax highlighting code inks */
+  --code-kw: #764394;
+  --code-fn: #2563a6;
+  --code-type: #9c6b14;
+  --code-str: #2f7546;
+  --code-num: #ad5324;
+  --code-prop: #b83b33;
+  --code-bi: #167a70;
+
+  /* Five category inks */
+  --ink-bi: #1c8277;
+  --ink-bi-tint: #cbe5e2;
+  --ink-bi-mid: #75b5ae;
+  --ink-fn: #2d6bb0;
+  --ink-fn-tint: #cfe0f2;
+  --ink-fn-mid: #7ca4cf;
+  --ink-type: #a67115;
+  --ink-type-tint: #efe3c6;
+  --ink-type-mid: #c4a86b;
+  --ink-prop: #cc453b;
+  --ink-prop-tint: #f4d6d3;
+  --ink-prop-mid: #cc8680;
+  --ink-kw: #7b4a99;
+  --ink-kw-tint: #e6daf0;
+  --ink-kw-mid: #ac8fc2;
+
+  /* Chart inks */
+  --chart-bi: #1c8277;
+  --chart-bi-mid: #7cb5ae;
+  --chart-fn: #2d6bb0;
+  --chart-fn-mid: #85a9ce;
+  --chart-type: #9e6c16;
+  --chart-type-mid: #c2a978;
+  --chart-prop: #cc453b;
+  --chart-prop-mid: #ce8a84;
+  --chart-kw: #764891;
+  --chart-kw-mid: #af95bf;
 }
 
+/* Semantic aliases shared with Tailwind and feature components */
 :root {
-  --bg: light-dark(#f4f1e8, #0f100c);
-  --surface: light-dark(#fbf9f3, #161711);
-  --surface-raised: light-dark(#ffffff, #1f2118);
-  --border: light-dark(#dedacb, #2b2d23);
-  --oatis-dim: light-dark(#b7b3a2, #4c4e42);
-  --text-muted: light-dark(#6a6757, #8e8d80);
-  --text: light-dark(#1a1a15, #eeece0);
-  --oatis-prose: light-dark(#2b2b24, #dad8cc);
-  --accent: light-dark(#566f1f, #a6b96a);
-  --danger: light-dark(#a85a0e, #e5a04b);
-  --accent-text: light-dark(#f7f5ec, #11120c);
-  --accent-wash: light-dark(#dedfcc, #272b1b);
-  --danger-wash: light-dark(#ebdfce, #312716);
-  --ink-bi: light-dark(#006660, #67cbc3);
-  --ink-bi-tint: light-dark(#d2efeb, #122c29);
-  --ink-bi-mid: light-dark(#69ada6, #3c746f);
-  --ink-fn: light-dark(#26578b, #8bbcf3);
-  --ink-fn-tint: light-dark(#daeafc, #1b2736);
-  --ink-fn-mid: light-dark(#7fa2c9, #4f6b8b);
-  --ink-type: light-dark(#695200, #cdb66e);
-  --ink-type-tint: light-dark(#efe8d2, #2c2614);
-  --ink-type-mid: light-dark(#ae9e6c, #756840);
-  --ink-prop: light-dark(#843b40, #ee9fa0);
-  --ink-prop-tint: light-dark(#fce0e0, #352020);
-  --ink-prop-mid: light-dark(#c68d8e, #885b5c);
-  --ink-kw: light-dark(#6f4176, #d4a3dc);
-  --ink-kw-tint: light-dark(#f2e2f4, #2e2130);
-  --ink-kw-mid: light-dark(#b390b9, #795d7e);
+  --surface-raised: var(--raised);
+  --border: var(--line);
+  --text-muted: var(--muted);
+  --oatis-dim: var(--dim);
+  --oatis-prose: var(--prose);
 
-  --danger-text: var(--accent-text);
-  --priority-low: var(--text-muted);
-  --priority-medium: var(--accent);
-  --priority-high: var(--danger);
-  --overlay: light-dark(rgb(26 26 21 / 0.45), rgb(15 16 12 / 0.72));
-  --glass-fill: light-dark(
-    color-mix(in srgb, var(--surface-raised) 34%, transparent),
-    color-mix(in srgb, var(--surface) 28%, transparent)
-  );
-  --glass-edge: light-dark(rgb(255 255 255 / 0.68), rgb(255 255 255 / 0.14));
+  --accent: var(--glacier);
+  --accent-text: var(--on-accent);
+  --accent-wash: var(--glacier-wash);
 
-  /* A list's stored color (palette-1..12, from before there was one theme) is one of the
-     five inks, in the style's fixed order: 1 bi, 2 fn, 3 type, 4 prop, 5 kw, 6 bi, ... */
+  --danger: var(--coral);
+  --danger-text: var(--on-coral);
+  --danger-wash: var(--coral-wash);
+
+  --btn-primary-bg: var(--coral);
+  --btn-primary-text: var(--on-coral);
+
+  --priority-low: var(--muted);
+  --priority-medium: var(--glacier);
+  --priority-high: var(--coral);
+
+  --oatis-shadow-pop: var(--shadow-pop);
+  --glass-fill: var(--glass-tint);
+
+  /* Stored list color indices map onto the five category inks in order */
   --palette-1: var(--ink-bi);
   --palette-1-tint: var(--ink-bi-tint);
   --palette-2: var(--ink-fn);
@@ -77,111 +254,4 @@
   --palette-11-tint: var(--ink-bi-tint);
   --palette-12: var(--ink-fn);
   --palette-12-tint: var(--ink-fn-tint);
-
-  --font-ui: 'Commissioner Variable', system-ui, sans-serif;
-  --font-display: var(--font-ui);
-  --font-code: 'JetBrains Mono', ui-monospace, monospace;
-  --font-prose: 'Literata', Georgia, serif;
-  --font-pixel: 'Silkscreen', var(--font-ui);
-  --font-display-weight: 800;
-  --font-display-tracking: -0.02em;
-  --font-size-body: 15px;
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 0.9375rem;
-
-  --oatis-radius-sm: 10px;
-  --oatis-radius-md: 16px;
-  --oatis-radius-lg: 28px;
-  --oatis-radius-xl: 40px;
-  --radius-button: 999px;
-  --radius-check: 30%;
-
-  --oatis-shadow-pop: 0 10px 30px light-dark(rgb(52 46 24 / 0.14), rgb(0 0 0 / 0.38));
-
-  --motion-fast: 170ms;
-  --motion-base: 245ms;
-  --motion-press: 245ms;
-  --motion-press-in: 90ms;
-  --motion-segment: 345ms;
-  --motion-overlay: 445ms;
-  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --oatis-ease-spring: var(--ease-standard);
-  --oatis-ease-overlay: var(--ease-standard);
-
-  --btn-primary-bg: var(--accent);
-  --btn-primary-text: var(--accent-text);
-
-  --mask-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-}
-
-/* The first peak is 4.5% past the target for controls and 2.25% for overlays. */
-@supports (animation-timing-function: linear(0, 1)) {
-  :root {
-    --oatis-ease-spring: linear(
-      0,
-      0.25 9%,
-      0.65 18%,
-      0.92 27%,
-      1.03 36%,
-      1.045 43%,
-      1.03 53%,
-      1.0075 65%,
-      0.99775 80%,
-      1
-    );
-    --oatis-ease-overlay: linear(
-      0,
-      0.25 9%,
-      0.65 18%,
-      0.92 27%,
-      1.015 36%,
-      1.0225 43%,
-      1.015 53%,
-      1.00375 65%,
-      0.998875 80%,
-      1
-    );
-  }
-}
-
-/* Cyber keeps the same roles with volt yellow for action, red for attention and square corners. */
-:root[data-theme='cyber'] {
-  --bg: #0a0912;
-  --surface: #13111f;
-  --surface-raised: #1b1830;
-  --border: #2a2644;
-  --oatis-dim: #4b4770;
-  --text-muted: #8683ab;
-  --text: #edebfa;
-  --oatis-prose: #d8d6ec;
-  --accent: #fcee0a;
-  --danger: #ff4262;
-  --accent-text: #0a0912;
-  --accent-wash: #312e11;
-  --danger-wash: #31121f;
-  --ink-bi: #22e1ee;
-  --ink-bi-tint: #0c262e;
-  --ink-bi-mid: #16747e;
-  --ink-fn: #5c8dff;
-  --ink-fn-tint: #151b31;
-  --ink-fn-mid: #324a87;
-  --ink-type: #ff9e3d;
-  --ink-type-tint: #2b1d15;
-  --ink-type-mid: #845326;
-  --ink-prop: #ff5cc8;
-  --ink-prop-tint: #2b1429;
-  --ink-prop-mid: #84326c;
-  --ink-kw: #a878ff;
-  --ink-kw-tint: #1f1831;
-  --ink-kw-mid: #584087;
-  --overlay: rgb(10 9 18 / 0.72);
-
-  --oatis-radius-sm: 0;
-  --oatis-radius-md: 0;
-  --oatis-radius-lg: 0;
-  --oatis-radius-xl: 0;
-  --radius-button: 0;
-  --radius-check: 0;
 }

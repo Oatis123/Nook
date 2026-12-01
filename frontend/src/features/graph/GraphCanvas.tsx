@@ -47,37 +47,39 @@ export function GraphCanvas({
   const [containerRef, containerSize] = useElementSize<HTMLDivElement>()
 
   const colors = useMemo(() => {
-    const fallback =
-      theme === 'cyber'
-        ? {
-            muted: '#8683AB',
-            text: '#EDEBFA',
-            accent: '#fcee0a',
-            border: '#2A2644',
-            ink: '#22e1ee',
-          }
-        : theme === 'dark'
-          ? {
-              muted: '#8E8D80',
-              text: '#EEECE0',
-              accent: '#A6B96A',
-              border: '#2B2D23',
-              ink: '#A6B96A',
-            }
-          : {
-              muted: '#6A6757',
-              text: '#1A1A15',
-              accent: '#566F1F',
-              border: '#DEDACB',
-              ink: '#566F1F',
-            }
+    // GraphCanvas renders inside a recessed .oled well (#060607 Carbon, #0E1C20 Field).
+    // Luminous OLED-calibrated inks keep nodes and labels legible in both themes.
+    const isField = theme === 'field'
+    const fallback = isField
+      ? {
+          muted: '#7CA2A9',
+          text: '#E8F5F3',
+          glacier: '#6AD2C6',
+          line: '#1E3840',
+        }
+      : {
+          muted: '#8A8A94',
+          text: '#F0F0F2',
+          glacier: '#6AD2C6',
+          line: '#232327',
+        }
+    const oledInkFallbacks: Record<Ink, string> = {
+      bi: '#6AD2C6',
+      fn: '#72B4F5',
+      type: '#F0BC58',
+      prop: '#F26457',
+      kw: '#C99BE8',
+    }
     return {
-      muted: readCssVar('--text-muted', fallback.muted),
-      text: readCssVar('--text', fallback.text),
-      accent: readCssVar('--accent', fallback.accent),
-      border: readCssVar('--border', fallback.border),
+      muted: readCssVar('--oled-muted', fallback.muted),
+      text: readCssVar('--oled-text', fallback.text),
+      glacier: isField ? '#6AD2C6' : readCssVar('--glacier', fallback.glacier),
+      line: isField ? '#2C4E55' : readCssVar('--line-strong', fallback.line),
       inks: Object.fromEntries(
-        INKS.map((ink) => [ink, readCssVar(`--ink-${ink}`, fallback.ink)]),
+        INKS.map((ink) => [
+          ink,
+          isField ? oledInkFallbacks[ink] : readCssVar(`--ink-${ink}`, oledInkFallbacks[ink]),
+        ]),
       ) as Record<Ink, string>,
     }
   }, [theme])
@@ -85,10 +87,9 @@ export function GraphCanvas({
   const traceNode = useCallback(
     (ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) => {
       ctx.beginPath()
-      if (theme === 'cyber') ctx.rect(x - radius, y - radius, radius * 2, radius * 2)
-      else ctx.arc(x, y, radius, 0, Math.PI * 2)
+      ctx.arc(x, y, radius, 0, Math.PI * 2)
     },
-    [theme],
+    [],
   )
 
   const adjacency = useMemo(() => {
@@ -146,7 +147,7 @@ export function GraphCanvas({
       }
       if (isHover) {
         ctx.lineWidth = 2 / globalScale
-        ctx.strokeStyle = colors.accent
+        ctx.strokeStyle = colors.glacier
         ctx.stroke()
       }
       ctx.globalAlpha = 1
@@ -167,12 +168,12 @@ export function GraphCanvas({
   const linkColor = useCallback(
     (link: { source: unknown; target: unknown }) => {
       const hoverId = hoverNodeIdRef.current
-      if (!hoverId) return colors.border
+      if (!hoverId) return colors.line
       // linkSource/linkTarget resolve to node objects once the simulation starts, but
       // stay plain ids before the first tick — this handles both.
       const s = typeof link.source === 'object' ? (link.source as { id: string }).id : link.source
       const t = typeof link.target === 'object' ? (link.target as { id: string }).id : link.target
-      return s === hoverId || t === hoverId ? colors.accent : colors.border
+      return s === hoverId || t === hoverId ? colors.glacier : colors.line
     },
     [colors],
   )
@@ -194,7 +195,7 @@ export function GraphCanvas({
   }
 
   return (
-    <div ref={containerRef} style={{ height }}>
+    <div ref={containerRef} className="oled w-full overflow-hidden" style={{ height }}>
       {containerSize.width > 0 && (
         <ForceGraph2D
           graphData={graphData}

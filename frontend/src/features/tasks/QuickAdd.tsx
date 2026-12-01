@@ -82,45 +82,43 @@ export function QuickAdd({ listId, parentId }: { listId?: string; parentId?: str
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-1.5">
-      <div className="flex items-center gap-2 border border-border bg-surface px-3 py-2">
-        <Plus size={16} strokeWidth={1.5} className="shrink-0 text-text-muted" />
+      <div className="flex items-center gap-2 rounded-sm border border-line bg-raised px-3 py-2 transition-colors duration-150 focus-within:border-glacier focus-within:bg-surface">
+        <Plus size={16} strokeWidth={1.5} className="shrink-0 text-muted" />
         <input
           ref={inputRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add a task… try “tomorrow 6pm !high #Personal” (Q)"
-          className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
+          className="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted"
         />
       </div>
       {showChips && (
         <div className="flex flex-wrap gap-1.5 px-1">
           {parsed.dueDate && (
-            <span className="border border-border bg-surface px-2 py-0.5 text-xs text-text-muted">
+            <span className="tag fill font-mono">
               {formatDate(parsed.dueDate)}
               {parsed.dueTime && ` ${parsed.dueTime.slice(0, 5)}`}
             </span>
           )}
           {parsed.priority && (
             <span
-              className="border border-border bg-surface px-2 py-0.5 text-xs"
+              className="tag fill"
               style={{ color: PRIORITY_COLOR_VAR[parsed.priority as 'low' | 'medium' | 'high'] }}
             >
               {PRIORITY_LABEL[parsed.priority]}
             </span>
           )}
           {parsed.listName && matchedList && (
-            <span className="border border-border bg-surface px-2 py-0.5 text-xs text-text-muted">
-              {matchedList.name}
-            </span>
+            <span className="tag fill">{matchedList.name}</span>
           )}
           {parsed.recurrence && (
-            <span className="flex items-center gap-1 border border-border bg-surface px-2 py-0.5 text-xs text-text-muted">
+            <span className="tag fill">
               <Repeat size={11} strokeWidth={1.5} />
               {describeRecurrenceInput(parsed.recurrence)}
             </span>
           )}
           {needsTimeForRecurrence && (
-            <span className="border border-danger/40 bg-danger/10 px-2 py-0.5 text-xs text-danger">
+            <span className="rounded-xs border border-coral/40 bg-(--coral-wash) px-2 py-0.5 text-xs text-coral">
               Add a time, e.g. “9am”
             </span>
           )}

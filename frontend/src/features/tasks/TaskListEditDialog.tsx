@@ -68,12 +68,12 @@ export function TaskListEditDialog({
           maxLength={255}
           onChange={(e) => setName(e.target.value)}
           placeholder="List name"
-          className="h-9 border border-border bg-surface-raised px-3 text-sm text-text outline-none focus-visible:border-accent"
+          className="h-[38px] w-full rounded-sm border px-3 text-sm outline-none"
         />
 
         <div>
-          <p className="mb-1.5 text-xs font-medium lowercase text-text-muted">Color</p>
-          <div className="flex flex-wrap gap-2">
+          <p className="mb-2 font-mono text-xs font-medium text-muted">Color</p>
+          <div className="flex flex-wrap gap-2.5">
             {LIST_COLOR_OPTIONS.map((c) => (
               <button
                 key={c}
@@ -82,8 +82,8 @@ export function TaskListEditDialog({
                 aria-label={c}
                 aria-pressed={listColorOption(color) === c}
                 className={clsx(
-                  'h-6 w-6 ring-offset-2 ring-offset-surface-raised transition-shadow',
-                  listColorOption(color) === c && 'ring-2 ring-accent',
+                  'h-6 w-6 rounded-xs ring-offset-2 ring-offset-surface transition-shadow',
+                  listColorOption(color) === c && 'ring-2 ring-glacier',
                 )}
                 style={{ backgroundColor: listColorVar(c) }}
               />
@@ -92,7 +92,7 @@ export function TaskListEditDialog({
         </div>
 
         <div>
-          <p className="mb-1.5 text-xs font-medium lowercase text-text-muted">Icon</p>
+          <p className="mb-2 font-mono text-xs font-medium text-muted">Icon</p>
           <div className="flex flex-wrap gap-1.5">
             {LIST_ICON_OPTIONS.map((iconKey) => {
               const IconComponent = LIST_ICON_COMPONENT[iconKey]
@@ -103,10 +103,10 @@ export function TaskListEditDialog({
                   onClick={() => setIcon(iconKey)}
                   aria-label={iconKey}
                   className={clsx(
-                    'flex h-8 w-8 items-center justify-center border transition-colors duration-150',
+                    'flex h-8 w-8 items-center justify-center rounded-sm border transition-colors duration-150',
                     icon === iconKey
-                      ? 'border-accent bg-surface text-accent'
-                      : 'border-border text-text-muted hover:text-text',
+                      ? 'border-glacier bg-(--glacier-wash) text-glacier'
+                      : 'border-line text-muted hover:border-(--line-strong) hover:text-text',
                   )}
                 >
                   <IconComponent size={15} strokeWidth={1.5} />

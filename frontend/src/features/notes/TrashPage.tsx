@@ -25,8 +25,10 @@ export default function TrashPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-8">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-serif text-2xl text-text">Trash</h1>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="h2 text-text">
+          Deleted <span className="hl-coral">notes</span>
+        </h1>
         <button
           type="button"
           onClick={async () => {
@@ -38,12 +40,12 @@ export default function TrashPage() {
             })
             if (ok) emptyTrash.mutate()
           }}
-          className="text-sm text-danger hover:underline"
+          className="btn btn-sm btn-ghost text-coral"
         >
           Empty trash
         </button>
       </div>
-      <p className="mb-4 text-sm text-text-muted">
+      <p className="mb-4 text-sm text-muted">
         Notes are removed automatically 30 days after being trashed.
       </p>
 
@@ -51,19 +53,19 @@ export default function TrashPage() {
         {trashed.data.map((note) => (
           <li
             key={note.id}
-            className="flex items-center justify-between border border-border bg-surface px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-4 py-3 text-sm"
           >
             <div className="min-w-0">
-              <div className="truncate text-text">{note.title}</div>
-              <div className="text-xs text-text-muted">
+              <div className="truncate font-medium text-text">{note.title}</div>
+              <div className="mt-0.5 font-mono text-xs tabular-nums text-muted">
                 Trashed {note.deleted_at ? formatDateTime(note.deleted_at) : ''}
               </div>
             </div>
-            <div className="flex shrink-0 gap-3">
+            <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={() => restore.mutate(note.id)}
-                className="text-text-muted hover:text-text"
+                className="btn btn-sm btn-ghost"
               >
                 Restore
               </button>
@@ -78,7 +80,7 @@ export default function TrashPage() {
                   })
                   if (ok) permanentlyDelete.mutate(note.id)
                 }}
-                className="text-text-muted hover:text-danger"
+                className="btn btn-sm btn-ghost text-coral"
               >
                 Delete
               </button>

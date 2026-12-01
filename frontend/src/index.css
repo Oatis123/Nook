@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import './design/tokens.css';
 
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/400-italic.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
 @import '@fontsource/literata/400.css';
 @import '@fontsource/literata/500.css';
 @import '@fontsource/literata/600.css';
@@ -8,28 +13,39 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/silkscreen/400.css';
-@import '@fontsource-variable/commissioner/wght.css';
 
 @import './design/skins/oatis.css';
 
 @theme {
-  /* Skin-driven (design/tokens.css): `font-serif` is really "the display face". */
   --font-sans: var(--font-ui);
-  --font-serif: var(--font-display);
+  --font-head: var(--font-head);
+  --font-serif: var(--font-prose);
   --font-mono: var(--font-code);
+  --font-pixel: var(--font-display);
 
-  --default-transition-timing-function: var(--ease-standard);
+  --default-transition-timing-function: var(--ease);
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-border: var(--border);
+  --color-surface-raised: var(--raised);
+  --color-raised: var(--raised);
+  --color-key: var(--key);
+  --color-oled: var(--oled);
+  --color-border: var(--line);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-accent: var(--accent);
-  --color-accent-text: var(--accent-text);
-  --color-danger: var(--danger);
-  --color-danger-text: var(--danger-text);
+  --color-text-muted: var(--muted);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--glacier);
+  --color-accent-text: var(--on-accent);
+  --color-glacier: var(--glacier);
+  --color-coral: var(--coral);
+  --color-ochre: var(--ochre);
+  --color-sky: var(--sky);
+  --color-danger: var(--coral);
+  --color-danger-text: var(--on-coral);
 
   --color-priority-low: var(--priority-low);
   --color-priority-medium: var(--priority-medium);
@@ -42,14 +58,15 @@
   --color-palette-5: var(--palette-5);
   --color-palette-6: var(--palette-6);
 
-  --radius-sm: var(--oatis-radius-sm);
-  --radius-md: var(--oatis-radius-md);
-  --radius-lg: var(--oatis-radius-lg);
-  --radius-xl: var(--oatis-radius-xl);
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-lg);
 
-  --shadow-popover: var(--oatis-shadow-pop);
+  --shadow-popover: var(--shadow-pop);
 
-  --animate-fade-in: fade-in var(--motion-base) var(--ease-standard);
+  --animate-fade-in: fade-in var(--mid) var(--ease);
 }
 
 @keyframes fade-in {
@@ -70,36 +87,37 @@
 
   html {
     @apply antialiased;
-    accent-color: var(--accent);
+    accent-color: var(--glacier);
+    transition:
+      background-color var(--slow) var(--ease),
+      color var(--mid) var(--ease);
   }
 
   body {
     @apply bg-bg text-text font-sans;
     font-size: var(--font-size-body);
-    line-height: 1.6;
-  }
-
-  /* Heading face weight/tracking come from the skin; an explicit font-* weight
-     utility on the element still wins (utilities layer). */
-  .font-serif {
-    font-weight: var(--font-display-weight);
-    letter-spacing: var(--font-display-tracking);
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
   }
 
   :is(h1, h2, h3) {
+    font-family: var(--font-head);
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--glacier);
     outline-offset: 2px;
+    border-radius: var(--r-xs);
+  }
+
+  ::placeholder {
+    color: var(--muted);
   }
 }
 
 /* Theme switch (src/lib/theme.ts): the new theme is revealed as a circle
-   growing from the clicked control. JS animates --theme-reveal
-   (the circle's radius) and sets the origin; this disables the default cross-fade,
-   stacks the new snapshot on top and clips it. */
+   growing from the clicked control. */
 @property --theme-reveal {
   syntax: '<length>';
   inherits: false;
@@ -120,9 +138,8 @@
   );
 }
 
-/* Spec §10.8: prefers-reduced-motion — collapse transitions/animations to
-   near-instant instead of disabling them outright, so state changes (drawer
-   open, tab switch) still resolve visibly without the motion. */
+/* prefers-reduced-motion: collapse transitions/animations to near-instant so state
+   changes still resolve visibly without motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -137,10 +154,9 @@
 /* Markdown preview keeps the reading column at a comfortable measure. */
 .markdown-preview {
   max-width: 68ch;
-  /* Centered in the note pane, like a page. */
   margin-inline: auto;
   line-height: 1.7;
-  color: var(--text);
+  color: var(--prose);
 }
 .markdown-preview > :first-child {
   margin-top: 0;
@@ -151,11 +167,11 @@
 .markdown-preview h4,
 .markdown-preview h5,
 .markdown-preview h6 {
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-head);
+  font-weight: 700;
   margin-top: 1.6em;
   margin-bottom: 0.5em;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .markdown-preview h1 {
   font-size: 1.8em;
@@ -195,11 +211,8 @@
 .markdown-preview li.task-list-item {
   list-style: none;
   margin-left: -1.5em;
-  /* A hanging indent: wrapped lines line up with the text, not under the box. */
   padding-left: 1.6em;
 }
-/* The checkbox, drawn like the app's own (skins restyle it next to their task checkbox):
-   1.05em wide plus 0.55em of gap fills the 1.6em indent. */
 .markdown-preview .task-list-item input[type='checkbox'] {
   appearance: none;
   position: relative;
@@ -208,20 +221,20 @@
   height: 1.05em;
   margin: 0 0.55em 0 -1.6em;
   vertical-align: -0.17em;
-  border: 1.5px solid color-mix(in srgb, var(--text-muted) 55%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent);
   background: var(--bg);
   opacity: 1;
   cursor: pointer;
   transition:
-    background-color 150ms var(--ease-standard),
-    border-color 150ms var(--ease-standard);
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease);
 }
 .markdown-preview .task-list-item input[type='checkbox']:checked {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--glacier);
+  background: var(--glacier);
 }
 .markdown-preview .task-list-item input[type='checkbox']:not(:checked, :disabled):hover {
-  border-color: var(--accent);
+  border-color: var(--glacier);
 }
 .markdown-preview .task-list-item input[type='checkbox']:disabled {
   cursor: default;
@@ -230,16 +243,15 @@
   content: '';
   position: absolute;
   inset: 0.06em;
-  background: var(--accent-text);
+  background: var(--on-accent);
   mask: var(--mask-check) center / contain no-repeat;
 }
 .markdown-preview .task-list-item-checked > .task-list-label,
 .markdown-preview .task-list-item-checked > p > .task-list-label {
-  color: var(--text-muted);
+  color: var(--muted);
   text-decoration: line-through;
-  text-decoration-color: color-mix(in srgb, var(--text-muted) 60%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
 }
-/* Formulas (KaTeX). A display formula wider than the page scrolls on its own. */
 .markdown-preview .math-display {
   margin: 0.9em 0;
   overflow-x: auto;
@@ -250,29 +262,30 @@
   padding: 0.2em 0;
 }
 .markdown-preview blockquote {
-  border-left: 2px solid var(--border);
+  border-left: 2.5px solid var(--glacier);
   padding-left: 1em;
   margin: 0.9em 0;
-  color: var(--text-muted);
+  color: var(--text);
 }
 .markdown-preview hr {
   border: none;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
   margin: 2em 0;
 }
 .markdown-preview a {
-  color: var(--accent);
+  color: var(--glacier);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 .markdown-preview strong {
   font-weight: 600;
 }
 .markdown-preview code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.875em;
-  background: var(--surface);
+  background: var(--raised);
   padding: 0.15em 0.35em;
+  border-radius: var(--r-xs);
 }
 .markdown-preview pre {
   margin: 0.9em 0;
@@ -280,10 +293,15 @@
   overflow-x: auto;
   font-size: 0.875em;
   line-height: 1.5;
+  background: var(--oled);
+  color: var(--oled-text);
+  border: 1px solid var(--oled-line);
+  border-radius: var(--r-sm);
 }
 .markdown-preview pre code {
   background: none;
   padding: 0;
+  color: inherit;
 }
 .markdown-preview table {
   border-collapse: collapse;
@@ -292,7 +310,7 @@
 }
 .markdown-preview th,
 .markdown-preview td {
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   padding: 0.4em 0.7em;
   text-align: left;
 }
@@ -304,23 +322,23 @@
   max-width: 100%;
 }
 
-/* Wikilinks (spec §6.3/§6.5) */
+/* Wikilinks */
 .markdown-preview a.wikilink {
-  color: var(--accent);
+  color: var(--glacier);
   text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--glacier) 40%, transparent);
   cursor: pointer;
 }
 .markdown-preview a.wikilink:hover {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--glacier);
 }
 .markdown-preview a.wikilink-dangling {
-  color: var(--text-muted);
-  border-bottom: 1px dashed var(--border);
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line-strong);
 }
 .markdown-preview a.wikilink-ambiguous {
-  color: var(--danger);
-  border-bottom: 1px dashed var(--danger);
+  color: var(--coral);
+  border-bottom: 1px dashed var(--coral);
   cursor: help;
 }
 .markdown-preview .wikilink-embed {
@@ -329,18 +347,20 @@
   gap: 0.3em;
   padding: 0.1em 0.5em;
   background: var(--surface);
-  color: var(--text-muted);
+  border-radius: var(--r-xs);
+  color: var(--muted);
   font-size: 0.9em;
 }
 .markdown-preview .wikilink-embed-image {
   display: block;
   margin: 0.5em 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
 }
 
-/* Callouts (spec §6.3, Obsidian-style) */
+/* Callouts */
 .markdown-preview blockquote.callout {
-  border-left: 3px solid var(--accent);
+  border-left: 2.5px solid var(--glacier);
   background: var(--surface);
   padding: 0.7em 1em;
   color: var(--text);
@@ -349,26 +369,25 @@
   content: attr(data-callout-type);
   display: block;
   text-transform: capitalize;
+  font-family: var(--font-ui);
   font-weight: 600;
   margin-bottom: 0.3em;
 }
 .markdown-preview blockquote.callout[data-callout-type='warning'],
 .markdown-preview blockquote.callout[data-callout-type='danger'],
 .markdown-preview blockquote.callout[data-callout-type='error'] {
-  border-left-color: var(--danger);
-  background: var(--danger-wash);
+  border-left-color: var(--coral);
+  background: var(--coral-wash);
 }
 .markdown-preview blockquote.callout[data-callout-type='tip'],
 .markdown-preview blockquote.callout[data-callout-type='success'] {
-  border-left-color: var(--priority-low);
+  border-left-color: var(--glacier);
 }
 
-/* Row actions that appear on hover (the "…" menus, remove buttons). Touch screens have no
-   hover, and keyboard users need to see what they've focused — so they're always shown
-   there and whenever something in the row has focus. */
+/* Row actions that appear on hover or keyboard focus */
 .reveal-on-hover {
   opacity: 0;
-  transition: opacity 150ms var(--ease-standard);
+  transition: opacity 150ms var(--ease);
 }
 .group:hover .reveal-on-hover,
 .group:focus-within .reveal-on-hover,
@@ -381,18 +400,12 @@
   }
 }
 
-/* A list row's main button or link (open the note, the task, the list), stretched over
-   the whole row: a click anywhere on the row opens it, not just one on the label's text
-   (before, the row's padding and icon were dead). The row is `relative`; its other
-   controls (the "…" menu, the task checkbox) are `relative z-10`, above the stretch. */
 .row-link::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-/* Small visual controls (the round task checkbox) keep their look but get a larger
-   invisible hit area on touch screens (spec §10.8: 44px touch targets). */
 @media (pointer: coarse) {
   .touch-target {
     position: relative;
@@ -404,7 +417,6 @@
   }
 }
 
-/* iOS Safari zooms the page when a focused field's text is under 16px. */
 @media (max-width: 767px) {
   :where(input, select, textarea):is(.text-xs, .text-sm) {
     font-size: 16px;
@@ -413,8 +425,9 @@
 
 .markdown-preview a.external-image {
   display: inline-block;
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-xs);
   padding: 0.3em 0.6em;
   font-size: 0.9em;
-  color: var(--text-muted);
+  color: var(--muted);
 }

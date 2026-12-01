@@ -186,8 +186,10 @@ export default function AttachmentsPage() {
     <div className="mx-auto max-w-4xl px-6 py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-2xl text-text">Attachments</h1>
-          <p className="mt-0.5 text-xs text-text-muted">
+          <h1 className="h2 text-text">
+            File <span className="hl-coral">attachments</span>
+          </h1>
+          <p className="mt-1 font-mono text-xs text-muted">
             {activeFilter === 'all'
               ? 'Showing all attachments · uploads go to Root'
               : `${activeFolderLabel} · uploads go here`}
@@ -207,7 +209,7 @@ export default function AttachmentsPage() {
                 })
                 if (ok) cleanup.mutate()
               }}
-              className="text-sm text-text-muted hover:text-danger"
+              className="btn btn-sm btn-ghost text-coral"
             >
               Delete {unusedCount} unused
             </button>
@@ -244,19 +246,19 @@ export default function AttachmentsPage() {
 
       <div className="grid gap-6 md:grid-cols-[13.5rem_1fr]">
         <aside className="hidden md:block">
-          <div className="rounded-(--oatis-radius-md) bg-surface p-2">
-            <div className="mb-1 px-2 py-1 text-xs font-medium lowercase text-text-muted">
-              Folders
-            </div>
+          <div className="rounded-md border border-line bg-surface p-2">
+            <div className="mb-1 px-2 py-1 text-xs font-medium text-muted">Folders</div>
             <nav aria-label="Attachment folders" className="flex flex-col gap-0.5">
               <button
                 type="button"
                 data-active={activeFilter === 'all' || undefined}
                 onClick={() => setSelectedFolder('all')}
-                className="ui-nav-item flex items-center justify-between gap-2 px-2.5 py-1.5 text-left text-sm"
+                className="ui-nav-item flex items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-sm"
               >
                 <span className="truncate">All files</span>
-                <span className="shrink-0 text-xs text-text-muted">{attachments.data.length}</span>
+                <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
+                  {attachments.data.length}
+                </span>
               </button>
               <button
                 type="button"
@@ -264,15 +266,17 @@ export default function AttachmentsPage() {
                 onClick={() => setSelectedFolder('root')}
                 {...folderDropHandlers('root', null)}
                 className={clsx(
-                  'ui-nav-item flex items-center justify-between gap-2 px-2.5 py-1.5 text-left text-sm transition-colors',
-                  dropTarget === 'root' && 'bg-surface-raised ring-1 ring-accent',
+                  'ui-nav-item flex items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-sm transition-colors',
+                  dropTarget === 'root' && 'bg-raised ring-1 ring-accent',
                 )}
               >
                 <span className="flex min-w-0 items-center gap-1.5">
                   <FolderIcon size={14} strokeWidth={1.5} className="shrink-0" />
                   <span className="truncate">Root</span>
                 </span>
-                <span className="shrink-0 text-xs text-text-muted">{countsByFolder.rootCount}</span>
+                <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
+                  {countsByFolder.rootCount}
+                </span>
               </button>
               {flatFolders.map((folder) => {
                 const count = countsByFolder.counts.get(folder.id) ?? 0
@@ -285,8 +289,8 @@ export default function AttachmentsPage() {
                     {...folderDropHandlers(folder.id, folder.id)}
                     title={folder.path}
                     className={clsx(
-                      'ui-nav-item flex items-center justify-between gap-2 py-1.5 pr-2.5 text-left text-sm transition-colors',
-                      dropTarget === folder.id && 'bg-surface-raised ring-1 ring-accent',
+                      'ui-nav-item flex items-center justify-between gap-2 rounded-sm py-1.5 pr-2.5 text-left text-sm transition-colors',
+                      dropTarget === folder.id && 'bg-raised ring-1 ring-accent',
                     )}
                     style={{ paddingLeft: folder.depth * 12 + 10 }}
                   >
@@ -294,7 +298,11 @@ export default function AttachmentsPage() {
                       <FolderIcon size={14} strokeWidth={1.5} className="shrink-0" />
                       <span className="truncate">{folder.name}</span>
                     </span>
-                    {count > 0 && <span className="shrink-0 text-xs text-text-muted">{count}</span>}
+                    {count > 0 && (
+                      <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
+                        {count}
+                      </span>
+                    )}
                   </button>
                 )
               })}
@@ -306,7 +314,7 @@ export default function AttachmentsPage() {
           aria-label="Attachments dropzone"
           {...folderDropHandlers('list', uploadTargetFolderId)}
           className={clsx(
-            'min-h-48 min-w-0 rounded-(--oatis-radius-md) transition-colors',
+            'min-h-48 min-w-0 rounded-md transition-colors',
             dropTarget === 'list' && 'bg-surface/70 p-2 ring-2 ring-accent',
           )}
         >
@@ -360,14 +368,14 @@ export default function AttachmentsPage() {
                 return (
                   <li
                     key={attachment.id}
-                    className="flex items-center justify-between gap-3 rounded-(--oatis-radius-sm) border border-border bg-surface px-3 py-2.5 text-sm"
+                    className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm transition-colors hover:border-line-strong"
                   >
                     {isImage ? (
                       <a
                         href={attachmentDownloadUrl(attachment.id)}
                         target="_blank"
                         rel="noreferrer"
-                        className="h-11 w-11 shrink-0 overflow-hidden rounded-(--oatis-radius-sm) border border-border bg-surface-raised"
+                        className="h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-line bg-raised"
                       >
                         <img
                           src={attachmentDownloadUrl(attachment.id)}
@@ -377,7 +385,7 @@ export default function AttachmentsPage() {
                         />
                       </a>
                     ) : (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--oatis-radius-sm) border border-border bg-surface-raised text-text-muted">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-line bg-raised text-muted">
                         <FileIcon size={18} strokeWidth={1.5} />
                       </div>
                     )}
@@ -387,17 +395,17 @@ export default function AttachmentsPage() {
                         href={attachmentDownloadUrl(attachment.id)}
                         target="_blank"
                         rel="noreferrer"
-                        className="block truncate font-medium text-text hover:underline"
+                        className="block truncate font-medium text-text hover:text-glacier hover:underline"
                       >
                         {attachment.filename}
                       </a>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-muted">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-xs tabular-nums text-muted">
                         <button
                           type="button"
                           onClick={() => setSelectedFolder(attachment.folder_id ?? 'root')}
                           className={clsx(
-                            'inline-flex items-center gap-1 rounded-(--oatis-radius-sm) px-1.5 py-0.5 transition-colors',
-                            'bg-surface-raised text-text-muted hover:text-text',
+                            'inline-flex items-center gap-1 rounded-[var(--r-xs)] px-1.5 py-0.5 font-sans transition-colors',
+                            'bg-raised text-muted hover:text-text',
                           )}
                           title={`Filter by ${folderLabel}`}
                         >
@@ -409,7 +417,7 @@ export default function AttachmentsPage() {
                           {formatDateTime(attachment.created_at)}
                         </span>
                         {attachment.used_by.length > 0 && (
-                          <span className="truncate">
+                          <span className="truncate font-sans">
                             · used in {attachment.used_by.join(', ')}
                           </span>
                         )}
@@ -513,13 +521,13 @@ function MoveAttachmentForm({
         onMove(attachment, target || null)
       }}
     >
-      <label className="flex flex-col gap-1.5 text-sm text-text-muted">
+      <label className="flex flex-col gap-1.5 text-sm text-muted">
         Destination
         <select
           data-autofocus
           value={target}
           onChange={(e) => setTarget(e.target.value)}
-          className="h-10 border border-border bg-surface-raised px-2 text-sm text-text outline-none focus-visible:border-accent"
+          className="h-9.5 rounded-sm border border-line bg-raised px-2.5 text-sm text-text outline-none transition-colors hover:border-line-strong focus-visible:border-glacier"
         >
           <option value="">Root</option>
           {folders.map((folder) => (
@@ -569,13 +577,13 @@ function RenameAttachmentDialog({
     >
       {attachment && (
         <form key={attachment.id} className="flex flex-col gap-4" onSubmit={handleSubmit}>
-          <label className="flex flex-col gap-1.5 text-sm text-text-muted">
+          <label className="flex flex-col gap-1.5 text-sm text-muted">
             Filename
             <input
               name="filename"
               data-autofocus
               defaultValue={attachment.filename}
-              className="h-10 border border-border bg-surface-raised px-3 text-sm text-text outline-none focus-visible:border-accent"
+              className="field"
             />
           </label>
           <div className="flex justify-end gap-2">

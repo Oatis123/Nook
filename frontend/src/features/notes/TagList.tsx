@@ -14,7 +14,7 @@ export function TagList() {
 
   return (
     <div className="mt-4 flex flex-col gap-0.5 px-2">
-      <span className="mb-1 px-1 text-xs font-medium lowercase text-text-muted">Tags</span>
+      <span className="mb-1 px-1 text-xs font-medium text-muted">Tags</span>
       {sorted.map((tag) => {
         const depth = tag.name.split('/').length - 1
         const label = tag.name.split('/').pop()!
@@ -25,14 +25,14 @@ export function TagList() {
             onClick={() => navigate(`/tags/${encodeURIComponent(tag.name)}`)}
             data-active={activeTag === tag.name || undefined}
             className={clsx(
-              'ui-nav-item flex items-center gap-1.5 px-1 py-1 text-left text-sm hover:bg-surface-raised',
-              activeTag === tag.name ? 'bg-surface-raised text-text' : 'text-text-muted',
+              'ui-nav-item flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-sm',
+              activeTag === tag.name ? 'bg-raised font-semibold text-text' : 'text-muted',
             )}
-            style={{ paddingLeft: depth * 14 + 4 }}
+            style={{ paddingLeft: depth * 14 + 8 }}
           >
             <Hash size={13} strokeWidth={1.5} className="shrink-0" />
             <span className="flex-1 truncate">{label}</span>
-            <span className="text-xs text-text-muted">{tag.note_count}</span>
+            <span className="font-mono text-xs tabular-nums text-muted">{tag.note_count}</span>
           </button>
         )
       })}

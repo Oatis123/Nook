@@ -189,7 +189,7 @@ export function NoteEditor({ noteId }: { noteId: string }) {
     <div className="note-stage">
       <NoteBackdrop />
       <div className="note-frame">
-        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-5 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-3">
           <div className="min-w-0 flex-1 basis-full sm:basis-0">
             <input
               value={draft.title}
@@ -199,13 +199,13 @@ export function NoteEditor({ noteId }: { noteId: string }) {
               onKeyDown={(e) => {
                 if (e.key === 'Enter') e.currentTarget.blur()
               }}
-              className="w-full truncate bg-transparent font-serif text-2xl text-text"
+              className="w-full truncate bg-transparent font-sans text-2xl font-bold tracking-tight text-text outline-none"
               aria-label="Note title"
               aria-invalid={autosave.titleError ? true : undefined}
               aria-describedby={autosave.titleError ? 'note-title-error' : undefined}
             />
             {autosave.titleError && (
-              <p id="note-title-error" role="alert" className="mt-0.5 text-xs text-danger">
+              <p id="note-title-error" role="alert" className="mt-0.5 text-xs text-coral">
                 {autosave.titleError}
               </p>
             )}
@@ -237,7 +237,7 @@ export function NoteEditor({ noteId }: { noteId: string }) {
                 download
                 aria-label="Export as .md"
                 title="Export as .md"
-                className="inline-flex h-9 w-9 items-center justify-center text-text-muted transition-colors duration-150 hover:bg-surface hover:text-text"
+                className="icon-btn text-muted hover:text-text"
               >
                 <Download size={16} strokeWidth={1.5} />
               </a>
@@ -249,7 +249,7 @@ export function NoteEditor({ noteId }: { noteId: string }) {
         {autosave.fatalError && (
           <p
             role="alert"
-            className="border-b border-border bg-danger/10 px-6 py-2 text-sm text-danger"
+            className="border-b border-line bg-coral-wash px-6 py-2 text-sm text-coral"
           >
             {autosave.fatalError}
           </p>
@@ -284,7 +284,7 @@ export function NoteEditor({ noteId }: { noteId: string }) {
                   onEditAt={editAt}
                 />
               ) : (
-                <p className="text-sm text-text-muted">This note is empty.</p>
+                <p className="prose text-sm text-muted">This note is empty.</p>
               )}
             </div>
           )}
@@ -394,10 +394,10 @@ function SaveIndicator({ status }: { status: SaveStatus }) {
   }[status]
   const color =
     status === 'error' || status === 'retrying' || status === 'conflict'
-      ? 'text-danger'
-      : 'text-text-muted'
+      ? 'text-coral'
+      : 'text-muted'
   return (
-    <span role="status" className={`shrink-0 text-xs ${color}`}>
+    <span role="status" className={`shrink-0 font-mono text-xs ${color}`}>
       <span className="md:hidden">{short}</span>
       <span className="hidden md:inline">{long}</span>
     </span>

@@ -73,7 +73,9 @@ function BacklinksSection({ noteId }: { noteId: string }) {
                 <Link2 size={13} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted" />
                 <span className="truncate">
                   {link.source_note_title}
-                  {link.heading && <span className="font-mono text-xs text-muted"> #{link.heading}</span>}
+                  {link.heading && (
+                    <span className="font-mono text-xs text-muted"> #{link.heading}</span>
+                  )}
                 </span>
               </button>
             </li>

@@ -8,11 +8,7 @@ import { AddTaskButton } from '@/features/tasks/AddTaskButton'
 import { TaskGroupedList } from '@/features/tasks/TaskGroupedList'
 import { TaskDetailDialog } from '@/features/tasks/TaskDetailDialog'
 import { groupByDate, groupByPriority, noGrouping } from '@/features/tasks/groupTasks'
-import {
-  LIST_ICON_COMPONENT,
-  listCategoryClass,
-  listColorVar,
-} from '@/features/tasks/listStyle'
+import { LIST_ICON_COMPONENT, listCategoryClass, listColorVar } from '@/features/tasks/listStyle'
 import type { Task } from '@/lib/types'
 import { QueryState } from '@/design/components/QueryState'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'

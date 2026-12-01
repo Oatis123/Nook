@@ -138,9 +138,7 @@ export function UsersPanel() {
                     <td className="font-medium text-text">{user.username}</td>
                     <td className="capitalize text-muted">{user.role}</td>
                     <td>
-                      <span
-                        className={clsx('tag fill', user.is_active ? 'c-bi' : 'text-muted')}
-                      >
+                      <span className={clsx('tag fill', user.is_active ? 'c-bi' : 'text-muted')}>
                         <span className="cat" />
                         {user.is_active ? 'Active' : 'Inactive'}
                       </span>

@@ -37,15 +37,11 @@ export function ConflictDialog({
           <div className="grid max-h-64 grid-cols-2 gap-3 overflow-y-auto text-xs">
             <div>
               <p className="mb-1.5 font-mono text-xs text-muted">Yours</p>
-              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">
-                {myContent}
-              </pre>
+              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">{myContent}</pre>
             </div>
             <div>
               <p className="mb-1.5 font-mono text-xs text-muted">Server</p>
-              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">
-                {serverContent}
-              </pre>
+              <pre className="oled whitespace-pre-wrap p-3 font-mono text-xs">{serverContent}</pre>
             </div>
           </div>
         )}

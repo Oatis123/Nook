@@ -83,12 +83,7 @@ export const TaskRow = memo(function TaskRow({
               className="shrink-0"
             />
           )}
-          <span
-            className={clsx(
-              'truncate text-sm',
-              done ? 'done' : 'text-text',
-            )}
-          >
+          <span className={clsx('truncate text-sm', done ? 'done' : 'text-text')}>
             {task.title}
           </span>
           {task.subtask_total_count > 0 && (

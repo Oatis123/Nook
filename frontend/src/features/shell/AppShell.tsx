@@ -164,10 +164,7 @@ export function AppShell() {
                 <NavLink
                   to={to}
                   className={({ isActive }) =>
-                    clsx(
-                      'nav-item ui-nav-item flex items-center gap-2.5 text-sm',
-                      isActive && 'on',
-                    )
+                    clsx('nav-item ui-nav-item flex items-center gap-2.5 text-sm', isActive && 'on')
                   }
                 >
                   <Icon size={16} strokeWidth={1.5} />
@@ -214,9 +211,7 @@ export function AppShell() {
           >
             <Menu size={18} strokeWidth={1.5} />
           </IconButton>
-          <span className="px text-sm lowercase text-text md:hidden">
-            {APP_NAME.toLowerCase()}
-          </span>
+          <span className="px text-sm lowercase text-text md:hidden">{APP_NAME.toLowerCase()}</span>
           <span className="hidden flex-1 md:block" />
           <IconButton
             label="Toggle context panel"

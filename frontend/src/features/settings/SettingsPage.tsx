@@ -148,8 +148,9 @@ function TelegramSection() {
         <div>
           <p className="text-sm font-medium text-text">Ideas note</p>
           <p className="text-sm text-muted">
-            Ideas you send the bot (the &quot;Это идея&quot; button or <span className="mono">/idea</span>) are added to it. Show it at the
-            top of the notes list.
+            Ideas you send the bot (the &quot;Это идея&quot; button or{' '}
+            <span className="mono">/idea</span>) are added to it. Show it at the top of the notes
+            list.
           </p>
         </div>
         <Switch
@@ -162,8 +163,9 @@ function TelegramSection() {
         <div>
           <p className="text-sm font-medium text-text">Weekly summary</p>
           <p className="text-sm text-muted">
-            Every Monday at <span className="mono">{user.daily_reminder_time.slice(0, 5)}</span>, the bot sends the week&apos;s
-            tasks. <span className="mono">/week</span> shows them any time.
+            Every Monday at <span className="mono">{user.daily_reminder_time.slice(0, 5)}</span>,
+            the bot sends the week&apos;s tasks. <span className="mono">/week</span> shows them any
+            time.
           </p>
         </div>
         <Switch

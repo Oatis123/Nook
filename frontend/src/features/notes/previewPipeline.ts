@@ -298,9 +298,7 @@ function rehypeOledCodeBlocks() {
   return (tree: HastRoot) => {
     visit(tree, 'element', (node) => {
       if (node.tagName !== 'pre') return
-      const classes = Array.isArray(node.properties.className)
-        ? [...node.properties.className]
-        : []
+      const classes = Array.isArray(node.properties.className) ? [...node.properties.className] : []
       if (!classes.includes('oled')) classes.push('oled')
       node.properties.className = classes
     })

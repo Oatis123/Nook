@@ -260,7 +260,9 @@ export function TimeField({
             }}
             className={clsx(
               'rounded-xs px-2.5 py-1 text-sm tabular-nums',
-              item === current ? 'bg-glacier text-accent-text font-semibold' : 'text-text hover:bg-raised',
+              item === current
+                ? 'bg-glacier text-accent-text font-semibold'
+                : 'text-text hover:bg-raised',
             )}
           >
             {item}

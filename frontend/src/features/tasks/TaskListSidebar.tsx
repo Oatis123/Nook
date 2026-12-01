@@ -14,11 +14,7 @@ import { DropdownMenu, type DropdownMenuItem } from '@/design/components/Dropdow
 import { IconButton } from '@/design/components/IconButton'
 import { RowContextMenu } from '@/design/components/RowContextMenu'
 import { useDeleteTaskList, useTaskLists, useUpdateTaskList } from '@/features/tasks/hooks'
-import {
-  LIST_ICON_COMPONENT,
-  listCategoryClass,
-  listColorVar,
-} from '@/features/tasks/listStyle'
+import { LIST_ICON_COMPONENT, listCategoryClass, listColorVar } from '@/features/tasks/listStyle'
 import { TaskListEditDialog } from '@/features/tasks/TaskListEditDialog'
 import { DeleteTaskListDialog } from '@/features/tasks/DeleteTaskListDialog'
 import type { TaskList } from '@/lib/types'

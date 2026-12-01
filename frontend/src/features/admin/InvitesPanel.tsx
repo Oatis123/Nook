@@ -141,9 +141,7 @@ export function InvitesPanel() {
                     </span>
                   </td>
                   <td className="text-muted">{invite.used_by_username || '—'}</td>
-                  <td className="font-mono text-xs text-muted">
-                    {formatDate(invite.expires_at)}
-                  </td>
+                  <td className="font-mono text-xs text-muted">{formatDate(invite.expires_at)}</td>
                   <td className="r">
                     {invite.status === 'active' && (
                       <Button

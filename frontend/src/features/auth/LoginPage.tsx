@@ -109,7 +109,12 @@ export default function LoginPage() {
                     </p>
                   )}
 
-                  <Button type="submit" variant="primary" disabled={login.isPending} className="mt-1">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={login.isPending}
+                    className="mt-1"
+                  >
                     {login.isPending ? 'Signing in…' : 'Sign in'}
                   </Button>
                 </form>

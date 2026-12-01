@@ -22,7 +22,12 @@ export function Tabs({
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? items[0]?.value ?? '')
   const activeValue = controlledValue ?? uncontrolledValue
   const listRef = useRef<HTMLDivElement>(null)
-  const [indicator, setIndicator] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
+  const [indicator, setIndicator] = useState<{
+    left: number
+    top: number
+    width: number
+    height: number
+  } | null>(null)
 
   const measure = useCallback(() => {
     const list = listRef.current

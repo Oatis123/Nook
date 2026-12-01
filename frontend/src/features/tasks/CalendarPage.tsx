@@ -85,9 +85,7 @@ function EntryChip({
       }}
       className={clsx(
         'flex w-full items-center gap-1.5 truncate rounded-xs px-2 py-0.5 text-left text-xs text-text transition-colors duration-150 hover:brightness-110',
-        entry.virtual
-          ? 'border border-dashed border-(--dim) text-muted'
-          : clsx('event', catClass),
+        entry.virtual ? 'border border-dashed border-(--dim) text-muted' : clsx('event', catClass),
       )}
     >
       <span

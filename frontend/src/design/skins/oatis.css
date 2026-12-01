@@ -407,7 +407,11 @@
   .nav-item:hover::before,
   .nav-item.on::before,
   .ui-nav-item:hover::before,
-  .ui-nav-item:is([aria-current='page'], [data-active='true'], :has([aria-current='page']))::before {
+  .ui-nav-item:is(
+      [aria-current='page'],
+      [data-active='true'],
+      :has([aria-current='page'])
+    )::before {
     transform: scaleY(1);
   }
 
@@ -886,8 +890,10 @@
     0 3px 0 var(--key-shadow);
 }
 
-:root[data-theme='field'] .btn:not(.btn-primary):not(.btn-ghost):not(.btn-soft):active:not(:disabled),
-:root[data-theme='light'] .btn:not(.btn-primary):not(.btn-ghost):not(.btn-soft):active:not(:disabled),
+:root[data-theme='field']
+  .btn:not(.btn-primary):not(.btn-ghost):not(.btn-soft):active:not(:disabled),
+:root[data-theme='light']
+  .btn:not(.btn-primary):not(.btn-ghost):not(.btn-soft):active:not(:disabled),
 :root[data-theme='field'] .ui-button[data-variant='secondary']:active:not(:disabled),
 :root[data-theme='light'] .ui-button[data-variant='secondary']:active:not(:disabled) {
   box-shadow:

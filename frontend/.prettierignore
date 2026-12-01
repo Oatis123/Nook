@@ -1,6 +1,7 @@
 dist
 coverage
 playwright-report
+test-results
 pnpm-lock.yaml
 # Vendored as-is from the oatis-style skill (assets/vivi-cloud.js).
 src/design/oatis/vivi-cloud.js

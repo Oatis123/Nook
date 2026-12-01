@@ -108,9 +108,7 @@ export function QuickAdd({ listId, parentId }: { listId?: string; parentId?: str
               {PRIORITY_LABEL[parsed.priority]}
             </span>
           )}
-          {parsed.listName && matchedList && (
-            <span className="tag fill">{matchedList.name}</span>
-          )}
+          {parsed.listName && matchedList && <span className="tag fill">{matchedList.name}</span>}
           {parsed.recurrence && (
             <span className="tag fill">
               <Repeat size={11} strokeWidth={1.5} />

@@ -101,7 +101,7 @@ export default function SearchPage() {
                   )}
                 </div>
                 {result.snippet && (
-                  <p className="mt-1 line-clamp-2 font-serif text-sm text-prose">
+                  <p className="mt-1 line-clamp-2 text-sm text-prose">
                     {renderSnippet(result.snippet)}
                   </p>
                 )}

@@ -92,14 +92,14 @@ export default function StyleguidePage() {
           >
             <div className="glass relative z-10 max-w-sm rounded-md p-4">
               <p className="px text-sm lowercase text-text">nook</p>
-              <p className="mt-1.5 font-(family-name:--font-prose) text-sm text-(--prose)">
+              <p className="mt-1.5 text-sm text-(--prose)">
                 Cosmic Bayer 4x4 dither scene paired with selective liquid glass.
               </p>
             </div>
           </div>
           <div className="panel flex flex-col items-center justify-center gap-3 p-6 text-center">
             <Vivi state="idle" />
-            <p className="font-(family-name:--font-prose) text-sm text-muted">
+            <p className="text-sm text-muted">
               Vivi inside a recessed <span className="mono">.oled</span> display well.
             </p>
           </div>
@@ -132,17 +132,17 @@ export default function StyleguidePage() {
 
       <Section title="Typography">
         <h1 className="h1 text-text">
-          IBM Plex Sans <span className="hl-coral">heading</span>
+          Golos Text <span className="hl-coral">heading</span>
         </h1>
         <h2 className="h2 mt-2 text-text">Section heading with tight tracking</h2>
         <h3 className="h3 mt-2 text-text">Subheading</h3>
         <p className="mt-4 text-base text-text">
-          UI copy uses IBM Plex Sans at 15px / 1.55. Быстрая коричневая лиса перепрыгивает через
+          UI copy uses Golos Text at 15px / 1.55. Быстрая коричневая лиса перепрыгивает через
           ленивую собаку.
         </p>
         <p className="mt-2 text-sm text-muted">Muted text for secondary metadata.</p>
         <p className="prose mt-4">
-          Long-form prose, notes, and Vivi replies use Literata at 16.5px / 1.7.
+          Long-form prose, notes, and Vivi replies also use Golos Text at 15.5px / 1.65.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <pre className="oled m-0 px-4 py-3 font-mono text-xs text-(--oled-text)">

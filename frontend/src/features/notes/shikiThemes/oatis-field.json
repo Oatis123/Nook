@@ -44,7 +44,7 @@
         "keyword.operator.word"
       ],
       "settings": {
-        "foreground": "#C99BE8",
+        "foreground": "#CFA3EB",
         "fontStyle": ""
       }
     },
@@ -59,7 +59,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#72B4F5",
+        "foreground": "#8EC0F5",
         "fontStyle": ""
       }
     },
@@ -76,7 +76,7 @@
         "storage.type.primitive"
       ],
       "settings": {
-        "foreground": "#F0BC58",
+        "foreground": "#E8B65A",
         "fontStyle": ""
       }
     },
@@ -99,7 +99,7 @@
         "support.constant"
       ],
       "settings": {
-        "foreground": "#F29D6B",
+        "foreground": "#F2A172",
         "fontStyle": ""
       }
     },
@@ -132,7 +132,7 @@
         "string.regexp"
       ],
       "settings": {
-        "foreground": "#6AD2C6",
+        "foreground": "#73C2D4",
         "fontStyle": ""
       }
     },
@@ -140,7 +140,7 @@
       "name": "ink bi italic",
       "scope": ["variable.language", "variable.parameter.function.language.special.self"],
       "settings": {
-        "foreground": "#6AD2C6",
+        "foreground": "#73C2D4",
         "fontStyle": "italic"
       }
     },
@@ -156,7 +156,7 @@
       "name": "markdown heading",
       "scope": ["markup.heading", "entity.name.section"],
       "settings": {
-        "foreground": "#F0BC58",
+        "foreground": "#E8B65A",
         "fontStyle": "bold"
       }
     },
@@ -164,7 +164,7 @@
       "name": "markdown link",
       "scope": ["markup.underline.link", "string.other.link"],
       "settings": {
-        "foreground": "#6AD2C6"
+        "foreground": "#73C2D4"
       }
     },
     {
@@ -192,7 +192,7 @@
       "name": "diff inserted",
       "scope": ["markup.inserted"],
       "settings": {
-        "foreground": "#6AD2C6"
+        "foreground": "#73C2D4"
       }
     },
     {

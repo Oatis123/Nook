@@ -38,7 +38,7 @@ export default function InviteAcceptPage() {
         <h1 className="h2 text-center text-text">
           Welcome to <span className="hl-coral">{APP_NAME.toLowerCase()}</span>
         </h1>
-        <p className="mt-2 mb-6 text-center font-(family-name:--font-prose) text-sm text-muted">
+        <p className="mt-2 mb-6 text-center text-sm text-muted">
           {preview.data?.comment || 'Create your account to get started.'}
         </p>
 

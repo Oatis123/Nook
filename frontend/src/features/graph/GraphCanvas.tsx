@@ -54,27 +54,27 @@ export function GraphCanvas({
       ? {
           muted: '#7CA2A9',
           text: '#E8F5F3',
-          glacier: '#6AD2C6',
+          glacier: '#6CB8C9',
           line: '#1E3840',
         }
       : {
           muted: '#8A8A94',
           text: '#F0F0F2',
-          glacier: '#6AD2C6',
+          glacier: '#73A1D4',
           line: '#232327',
         }
     const oledInkFallbacks: Record<Ink, string> = {
-      bi: '#6AD2C6',
-      fn: '#72B4F5',
-      type: '#F0BC58',
-      prop: '#F26457',
+      bi: '#73A1D4',
+      fn: '#8EC0F5',
+      type: '#E6A94A',
+      prop: '#E88B97',
       kw: '#C99BE8',
     }
     return {
       muted: readCssVar('--oled-muted', fallback.muted),
       text: readCssVar('--oled-text', fallback.text),
-      glacier: isField ? '#6AD2C6' : readCssVar('--glacier', fallback.glacier),
-      line: isField ? '#2C4E55' : readCssVar('--line-strong', fallback.line),
+      glacier: isField ? '#6CB8C9' : readCssVar('--glacier', fallback.glacier),
+      line: isField ? '#2B4A54' : readCssVar('--line-strong', fallback.line),
       inks: Object.fromEntries(
         INKS.map((ink) => [
           ink,

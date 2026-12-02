@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Vivi } from '@/design/components/Vivi'
 
-/** oatis-style v3 empty state: Vivi inside a recessed `.oled` frame (`sleep` when empty,
- * `glitch` when something is broken), one human sentence in Literata (`.prose`), and at most one action. */
+/** oatis-style v3.1 empty state: Vivi inside a recessed `.oled` frame (`sleep` when empty,
+ * `glitch` when something is broken), one human sentence (`.prose`), and at most one action. */
 export function EmptyState({
   title,
   action,

@@ -1,11 +1,10 @@
-/* oatis-style v3.0 · Carbon & Field tokens (from oatis-style/assets/tokens.json)
+/* oatis-style v3.1 · Carbon & Field tokens (from oatis-style/assets/tokens.json)
    Carbon (#0B0B0C / #141416) is the default; [data-theme="field"] (or legacy "light")
    switches to the daylight Field palette (#E2EFEF / #F0F7F7). */
 
 :root {
-  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-prose: 'Literata', Georgia, serif;
+  --font-ui: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --font-display: 'Silkscreen', 'JetBrains Mono', monospace;
   --font-pixel: var(--font-display);
@@ -57,72 +56,73 @@
 
   --bg: #0b0b0c;
   --surface: #141416;
-  --raised: #1e1e22;
-  --key: #212126;
+  --raised: #1c1c20;
+  --key: #28282e;
   --oled: #060607;
   --oled-line: #232327;
   --oled-text: #f0f0f2;
   --oled-muted: #8a8a94;
-  --line: #242428;
-  --line-strong: #36363c;
-  --key-shadow: #070709;
-  --dim: #52525a;
-  --muted: #8d8d96;
+  --line: #26262b;
+  --line-strong: #42424a;
+  --key-shadow: #040405;
+  --dim: #5a5a64;
+  --muted: #92929c;
   --text: #f2f2f4;
-  --prose: #cfcfd6;
+  --prose: #d4d4dc;
 
-  --glacier: #6ad2c6;
+  --glacier: #73a1d4;
   --coral: #f26457;
+  --coral-fill: #f26457;
   --coral-hover: #ff786b;
   --coral-skirt: #9e332a;
-  --ochre: #f0bc58;
-  --sky: #72b4f5;
+  --ochre: #e6a94a;
+  --sky: #8bb7e8;
   --on-accent: #0b0b0c;
-  --on-coral: #fffdfb;
-  --glacier-wash: #132625;
+  --on-coral: #0b0b0c;
+  --glacier-wash: #15202e;
   --coral-wash: #2d1716;
 
   --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.56);
-  --glass-tint: rgba(18, 18, 20, 0.64);
+  --glass-tint: rgba(18, 18, 22, 0.78);
   --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-filter: blur(14px) saturate(160%);
+  --glass-filter: blur(8px) saturate(145%);
   --overlay: rgb(6 6 7 / 0.72);
 
   /* Syntax highlighting code inks */
   --code-kw: #c99be8;
-  --code-fn: #72b4f5;
-  --code-type: #f0bc58;
+  --code-fn: #8ec0f5;
+  --code-type: #e6a94a;
   --code-str: #8cd19d;
   --code-num: #f29d6b;
   --code-prop: #f28b82;
-  --code-bi: #6ad2c6;
+  --code-bi: #73a1d4;
 
   /* Five category inks */
-  --ink-bi: #6ad2c6;
-  --ink-bi-tint: #132625;
-  --ink-bi-mid: #3c7a73;
-  --ink-fn: #72b4f5;
-  --ink-fn-tint: #142230;
-  --ink-fn-mid: #446b92;
-  --ink-type: #f0bc58;
-  --ink-type-tint: #2b2212;
-  --ink-type-mid: #8a6d35;
-  --ink-prop: #f26457;
-  --ink-prop-tint: #2d1716;
-  --ink-prop-mid: #8c3e37;
+  --ink-bi: #63b3c9;
+  --ink-bi-tint: #132329;
+  --ink-bi-mid: #3b6c7a;
+  --ink-fn: #8ec0f5;
+  --ink-fn-tint: #162536;
+  --ink-fn-mid: #527599;
+  --ink-type: #e6a94a;
+  --ink-type-tint: #2b2112;
+  --ink-type-mid: #8a662e;
+  --ink-prop: #e88b97;
+  --ink-prop-tint: #2b1a1e;
+  --ink-prop-mid: #8f565e;
   --ink-kw: #c99be8;
   --ink-kw-tint: #251b2e;
   --ink-kw-mid: #735887;
 
   /* Chart inks */
-  --chart-bi: #6ad2c6;
-  --chart-bi-mid: #356b65;
-  --chart-fn: #72b4f5;
-  --chart-fn-mid: #3c6082;
-  --chart-type: #e5b457;
-  --chart-type-mid: #785e2f;
-  --chart-prop: #f26457;
-  --chart-prop-mid: #7d3731;
+  --chart-bi: #63b3c9;
+  --chart-bi-mid: #36626e;
+  --chart-fn: #8ec0f5;
+  --chart-fn-mid: #48698a;
+  --chart-type: #e6a94a;
+  --chart-type-mid: #785828;
+  --chart-prop: #e88b97;
+  --chart-prop-mid: #7a484f;
   --chart-kw: #bd93d9;
   --chart-kw-mid: #634c73;
 }
@@ -139,68 +139,69 @@
   --oled-line: #1e3840;
   --oled-text: #e8f5f3;
   --oled-muted: #7ca2a9;
-  --line: #c0d8d8;
-  --line-strong: #9bbdbd;
-  --key-shadow: #a9c7c7;
-  --dim: #88a5aa;
-  --muted: #537177;
+  --line: #b8d2d4;
+  --line-strong: #7e9fa3;
+  --key-shadow: #9bb9bc;
+  --dim: #6b898e;
+  --muted: #466268;
   --text: #122328;
   --prose: #21373d;
 
-  --glacier: #27998c;
-  --coral: #e3574b;
-  --coral-hover: #cf463a;
+  --glacier: #1a6373;
+  --coral: #bf382d;
+  --coral-fill: #e85a4e;
+  --coral-hover: #f26b5e;
   --coral-skirt: #9e332a;
-  --ochre: #d99b2e;
-  --sky: #468cd4;
+  --ochre: #8f5604;
+  --sky: #225894;
   --on-accent: #f8fcfb;
-  --on-coral: #fffdfb;
-  --glacier-wash: #cce5e2;
-  --coral-wash: #f4d9d6;
+  --on-coral: #0b0b0c;
+  --glacier-wash: #cbe0e3;
+  --coral-wash: #f4d6d3;
 
   --shadow-pop: 0 16px 40px rgba(17, 35, 40, 0.15);
-  --glass-tint: rgba(240, 247, 247, 0.58);
-  --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-filter: blur(14px) saturate(160%);
+  --glass-tint: rgba(240, 247, 247, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-filter: blur(8px) saturate(145%);
   --overlay: rgb(14 28 32 / 0.36);
 
-  /* Syntax highlighting code inks */
-  --code-kw: #764394;
-  --code-fn: #2563a6;
-  --code-type: #9c6b14;
-  --code-str: #2f7546;
-  --code-num: #ad5324;
-  --code-prop: #b83b33;
-  --code-bi: #167a70;
+  /* Syntax highlighting code inks (inside dark .oled / pre surfaces) */
+  --code-kw: #cfa3eb;
+  --code-fn: #8ec0f5;
+  --code-type: #e8b65a;
+  --code-str: #8cd19d;
+  --code-num: #f2a172;
+  --code-prop: #f28b82;
+  --code-bi: #73c2d4;
 
   /* Five category inks */
-  --ink-bi: #1c8277;
-  --ink-bi-tint: #cbe5e2;
-  --ink-bi-mid: #75b5ae;
-  --ink-fn: #2d6bb0;
+  --ink-bi: #1a6373;
+  --ink-bi-tint: #cbe0e3;
+  --ink-bi-mid: #68a3b0;
+  --ink-fn: #225894;
   --ink-fn-tint: #cfe0f2;
-  --ink-fn-mid: #7ca4cf;
-  --ink-type: #a67115;
+  --ink-fn-mid: #759cc7;
+  --ink-type: #855305;
   --ink-type-tint: #efe3c6;
-  --ink-type-mid: #c4a86b;
-  --ink-prop: #cc453b;
+  --ink-type-mid: #ba9b62;
+  --ink-prop: #a82e25;
   --ink-prop-tint: #f4d6d3;
-  --ink-prop-mid: #cc8680;
-  --ink-kw: #7b4a99;
+  --ink-prop-mid: #c77d77;
+  --ink-kw: #6b3d87;
   --ink-kw-tint: #e6daf0;
-  --ink-kw-mid: #ac8fc2;
+  --ink-kw-mid: #a483ba;
 
   /* Chart inks */
-  --chart-bi: #1c8277;
-  --chart-bi-mid: #7cb5ae;
-  --chart-fn: #2d6bb0;
-  --chart-fn-mid: #85a9ce;
-  --chart-type: #9e6c16;
-  --chart-type-mid: #c2a978;
-  --chart-prop: #cc453b;
-  --chart-prop-mid: #ce8a84;
-  --chart-kw: #764891;
-  --chart-kw-mid: #af95bf;
+  --chart-bi: #1a6373;
+  --chart-bi-mid: #72a8b5;
+  --chart-fn: #225894;
+  --chart-fn-mid: #7aa0c7;
+  --chart-type: #855305;
+  --chart-type-mid: #b89e6e;
+  --chart-prop: #a82e25;
+  --chart-prop-mid: #c7837d;
+  --chart-kw: #6b3d87;
+  --chart-kw-mid: #a687ba;
 }
 
 /* Semantic aliases shared with Tailwind and feature components */
@@ -219,7 +220,7 @@
   --danger-text: var(--on-coral);
   --danger-wash: var(--coral-wash);
 
-  --btn-primary-bg: var(--coral);
+  --btn-primary-bg: var(--coral-fill);
   --btn-primary-text: var(--on-coral);
 
   --priority-low: var(--muted);

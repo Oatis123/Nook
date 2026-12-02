@@ -1,15 +1,10 @@
 @import 'tailwindcss';
 @import './design/tokens.css';
 
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/400-italic.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans/700.css';
-@import '@fontsource/literata/400.css';
-@import '@fontsource/literata/500.css';
-@import '@fontsource/literata/600.css';
-@import '@fontsource/literata/400-italic.css';
+@import '@fontsource/golos-text/400.css';
+@import '@fontsource/golos-text/500.css';
+@import '@fontsource/golos-text/600.css';
+@import '@fontsource/golos-text/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/silkscreen/400.css';
@@ -19,7 +14,6 @@
 @theme {
   --font-sans: var(--font-ui);
   --font-head: var(--font-head);
-  --font-serif: var(--font-prose);
   --font-mono: var(--font-code);
   --font-pixel: var(--font-display);
 

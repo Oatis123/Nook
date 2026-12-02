@@ -39,7 +39,7 @@ export function TelegramGate() {
           <h1 className="h2 text-text">
             Connect <span className="hl-coral">Telegram</span>
           </h1>
-          <p className="mx-auto mt-2 max-w-sm font-(family-name:--font-prose) text-sm leading-relaxed text-muted">
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
             {APP_NAME} uses Telegram for reminders and quick task capture. Connect your account to
             continue — this is a one-time step.
           </p>

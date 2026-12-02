@@ -44,7 +44,7 @@ export default function LoginPage() {
           >
             <div className="glass relative z-10 max-w-sm rounded-md p-4 sm:p-5">
               <p className="px text-sm lowercase text-text">{APP_NAME.toLowerCase()}</p>
-              <p className="mt-2 font-(family-name:--font-prose) text-sm leading-relaxed text-(--prose)">
+              <p className="mt-2 text-sm leading-relaxed text-(--prose)">
                 A quiet, self-hosted space for markdown notes, linked tasks, and focused days.
               </p>
             </div>
